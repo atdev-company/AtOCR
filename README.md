@@ -1,9 +1,9 @@
 <h1 align="center">AtOCR</h1>
 
-<p align="center"><b>OCR for real products, built for RAG</b><br>
+<p align="center"><b>OCR for real products, built for RAG. Open model and training kit.</b><br>
 Small model, all-round player: 17 languages, any document image, one prompt, clean Markdown.</p>
 
-<p align="center"><a href="docs/TECHNICAL_REPORT.md">Technical report</a> · <a href="#built-for-rag">RAG</a> · <a href="#benchmarks">Benchmarks</a> · <a href="#languages">17 languages</a> · <a href="#quick-start">Quick start</a> · <a href="#output-format">Output format</a> · <a href="#fine-tune-it-for-your-domain">Fine-tuning</a> · <a href="https://github.com/atdev-company/AtOCRServe">Serving engine</a> · <a href="https://huggingface.co/atdev-company/AtOCR">Weights on Hugging Face</a></p>
+<p align="center"><a href="docs/TECHNICAL_REPORT.md">Technical report</a> · <a href="#built-for-rag">RAG</a> · <a href="#benchmarks">Benchmarks</a> · <a href="#languages">17 languages</a> · <a href="#quick-start">Quick start</a> · <a href="#output-format">Output format</a> · <a href="docs/FINE_TUNING.md">Fine-tuning manual</a> · <a href="https://github.com/atdev-company/AtOCRServe">Serving engine</a> · <a href="https://huggingface.co/atdev-company/AtOCR">Weights on Hugging Face</a></p>
 
 <table>
 <tr>
@@ -15,7 +15,7 @@ Small model, all-round player: 17 languages, any document image, one prompt, cle
 <tr>
 <td width="25%" valign="top"><b>5. Strong across the board</b><br><br><b>78.6</b> on average over ten benchmarks, one point behind the best open model we ran, which is 6 times larger</td>
 <td width="25%" valign="top"><b>6. Light, fast, cheap</b><br><br>0.85B, 1.7 GB, one GPU. <b>18 pages per second</b> on <a href="https://github.com/atdev-company/AtOCRServe">our engine</a>, about $0.02 per 1,000 pages</td>
-<td width="25%" valign="top"><b>7. Easy to make your own</b><br><br>One fine-tuning run of <b>under 2 hours</b> on one GPU raised Korean tables by 9.9 points</td>
+<td width="25%" valign="top"><b>7. Comes with its training kit</b><br><br><b>SFT, DPO, GRPO, distillation</b> and evaluation included. One run of <b>under 2 hours</b> raised Korean tables by 9.9 points</td>
 <td width="25%" valign="top"><b>8. Free for business</b><br><br><b>Apache 2.0</b> for the code, the weights and the serving engine</td>
 </tr>
 </table>
@@ -710,16 +710,39 @@ A small model that already knows every content type is a good starting point. Yo
 
 The gains on Korean tables (95% interval +3.2 to +17.4) are clear. The changes in text and English tables are within chance. These are the numbers of an experiment, not of the released model.
 
-```bash
-# my_pages.jsonl, one page per line:  {"image": "page.png", "md": "# Title ..."}
-pip install -e ".[train]"
-python -m atocr.finetune --model atocr-model --data my_pages.jsonl --out runs/my_domain
+### The training kit
 
-# less memory: LoRA instead of full fine-tuning
-python -m atocr.finetune --model atocr-model --data my_pages.jsonl --out runs/my_lora --lora 64
+Not only the weights are open. The repository has the tools to change the model, all for one GPU:
+
+| Goal | Method | Command |
+|---|---|---|
+| Teach it your documents | Supervised fine-tuning (SFT), full or LoRA | `atocr.finetune` |
+| Stop repetition and other failures | Preference training (DPO) on the model's own mistakes | `atocr.pairs`, `atocr.dpo` |
+| Optimise a score or a rule of your own | Reinforcement learning (GRPO) | `atocr.grpo` |
+| Learn from larger models | On-policy distillation, one teacher per content type | `atocr.distill` |
+| Keep the gain, lose the side effects | Weight averaging | `atocr.blend` |
+| Check data, measure results | Data check, scores with confidence intervals | `atocr.check`, `atocr.evaluate` |
+
+```bash
+pip install -e ".[vllm,train]"
+# train.jsonl, one page per line:  {"image": "page.png", "md": "# Title ..."}
+python -m atocr.check train.jsonl --test test.jsonl
+python -m atocr.evaluate --model atocr-model --data test.jsonl --out before.json
+python -m atocr.finetune --model atocr-model --data train.jsonl --out runs/my_domain
+python -m atocr.evaluate --model runs/my_domain --data test.jsonl --out after.json --compare before.json
 ```
 
-The result is a complete model folder that you can use right away. This script is a compact version of our trainer. The loop repair step is not in it.
+**The rules in short**
+
+- **Label everything that is printed,** in the [output format](#output-format) of AtOCR. What labels leave out, the model learns to leave out.
+- **Mix in ordinary pages,** about a third of the data, so that the model does not forget the rest.
+- **Start with one to a few thousand pages.** 300 pages gave no measurable gain in our trial.
+- **Split training and test by document,** not by page, and never train on test pages.
+- **Test on 100 pages or more,** checked by hand, and keep a model only if the interval is above zero and it does not loop more often.
+
+**[Fine-tuning manual](docs/FINE_TUNING.md):** every method step by step, data and test rules, settings, and what to do when something goes wrong.
+
+The result is a complete model folder that you can use right away. The kit is a compact version of our own training code. Teacher models and training data are not included.
 
 ## Quick start
 

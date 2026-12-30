@@ -184,11 +184,21 @@ The numbers are all right. The description is not quite: after construction come
 | Context | 32,768 tokens in our setup, up to 16,384 of them output |
 | Decoding | Greedy, one pass |
 
-Training had three parts.
+Training started from the OvisOCR3 weights and had four stages. The vision encoder was frozen in the first two and trained at a tenth of the learning rate in the third.
 
-1. **Content types.** The base model learned the new output format and content types from synthetic pages with exact labels, public datasets, and pages labelled by larger models. No page was labelled by hand.
-2. **Loop repair.** Small OCR models tend to repeat a line until they hit the length limit. We collected pages where our own model looped and trained it to prefer the correct answer over its own loop (DPO), with examples of good output to protect everything else. On 1,200 held-out pages the first round cut looping pages from 6.2% to 0.5%.
-3. **Averaging.** The released weights are the mean of the second and third repair rounds.
+| Stage | What it does | Data | Learning rate |
+|---|---|---|---:|
+| 1. Distillation | Learn each content type from a specialist | 4 rounds of 2,560 pages | 2e-6 |
+| 2. Supervised training | Learn the final prompt and output format | about 35,000 labelled samples | 1e-6 |
+| 3. Loop repair | Stop endless repetition | 398, 888 and 424 answer pairs | 1e-6 |
+| 4. Averaging | Settle between two repair rounds | none | |
+
+1. **Distillation from several teachers.** We first trained larger models as specialists: 4B models for charts, picture descriptions, formulas, tables and page text, and a smaller one for everything else. OvisOCR3 itself was the teacher for body text, so that the student would not lose what it already did well. In each round the student wrote its own answers. Each part of an answer was then scored by the teacher for that content type, and the student moved toward the teacher's word probabilities (reverse KL on the student's own text, plus a small share of ordinary training on the correct label). This is on-policy distillation, as described for OvisOCR3. The formula, table and text teachers had also been trained with reinforcement learning (GRPO), with the measured accuracy of the answer as the reward. The student itself was not trained with GRPO.
+2. **Supervised training.** One pass over about 35,000 samples taught the final prompt and tags. The labels are exact ones from synthetic pages and labels from public datasets, brought into one format. Some of the teachers were trained on pages labelled by larger models. No page was labelled by hand for this project.
+3. **Loop repair.** Small OCR models tend to repeat a line until they hit the length limit. We collected pages where our own model looped and trained it to prefer the correct answer over its own loop (DPO), with examples of good output to protect everything else. After the first round, looping pages fell from 6.2% to 0.5% on 1,200 internal pages. 471 of those pages had been part of stage 2, so read this as a before-and-after comparison, not as a test on unseen pages. That first round was averaged with its starting point, and two more rounds followed.
+4. **Averaging.** The released weights are the mean of the second and third repair rounds.
+
+The training loops are our own code on PyTorch, Transformers and vLLM. The repository contains a compact version of every stage with the same losses: `atocr.distill`, `atocr.finetune`, `atocr.pairs` with `atocr.dpo`, `atocr.grpo` and `atocr.blend`. The [fine-tuning manual](FINE_TUNING.md) explains how to use them. The teacher models and the training data are not included.
 
 Benchmarks were never used for training. Training pages were checked against the benchmark pages and matches were removed.
 

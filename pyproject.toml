@@ -10,7 +10,7 @@ readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
 requires-python = ">=3.10"
-dependencies = ["pillow", "pypdfium2"]
+dependencies = ["pillow", "pypdfium2", "rapidfuzz"]
 
 [project.optional-dependencies]
 vllm = ["vllm==0.27.1", "transformers==5.19.0"]

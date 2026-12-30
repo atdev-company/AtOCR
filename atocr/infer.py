@@ -24,10 +24,13 @@ class Parser:
 
     def parse(self, images):
         """PIL images -> list of (markdown, finish_reason). "length" means that the page hit the token limit, usually because it repeats itself."""
+        return [(a[0].text.strip(), a[0].finish_reason) for a in self.generate(images, self.sampling)]
+
+    def generate(self, images, sampling):
+        """The raw vLLM answers for each image, with your own SamplingParams."""
         size = {"images_kwargs": {"min_pixels": MIN_PIXELS, "max_pixels": MAX_PIXELS}}
         requests = [{"prompt": self.prompt, "multi_modal_data": {"image": im.convert("RGB")}, "mm_processor_kwargs": size} for im in images]
-        answers = self.llm.generate(requests, self.sampling, use_tqdm=False)
-        return [(a.outputs[0].text.strip(), a.outputs[0].finish_reason) for a in answers]
+        return [a.outputs for a in self.llm.generate(requests, sampling, use_tqdm=False)]
 
 
 def find_pages(source):
