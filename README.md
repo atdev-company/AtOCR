@@ -1,26 +1,32 @@
 <h1 align="center">AtOCR</h1>
 
-<p align="center"><b>One small model. One prompt. Every kind of page.</b><br>
-A 0.85B vision-language model that turns any document image into Markdown,<br>stays close to models up to ten times its size, and is cheap to fine-tune for your own documents.</p>
+<p align="center"><b>OCR for real products, built for RAG</b><br>
+One small model. One prompt. Any document image to clean Markdown.</p>
 
 <p align="center"><a href="docs/TECHNICAL_REPORT.md">Technical report</a> · <a href="#built-for-rag">RAG</a> · <a href="#benchmarks">Benchmarks</a> · <a href="#quick-start">Quick start</a> · <a href="#fine-tune-it-for-your-domain">Fine-tuning</a> · <a href="#faster-serving">Serving engine</a> · <a href="https://huggingface.co/atdev-company/AtOCR">Weights on Hugging Face</a></p>
 
+<table>
+<tr>
+<td width="33%" valign="top"><b>1. Top open model in our RAG tests</b><br><br><b>1st</b> of 5 open models on the mean of two RAG tests, and 1st of 11 in both public OHR-Bench tables</td>
+<td width="33%" valign="top"><b>2. Reads what others drop</b><br><br>Tables inside tables <b>99</b>, next best model 56. Charts become data, checkboxes and stamps get tags</td>
+<td width="33%" valign="top"><b>3. One prompt for any image</b><br><br>Page, chart, photo or all of them at once. <b>No step</b> to detect the content first</td>
+</tr>
+<tr>
+<td width="33%" valign="top"><b>4. Strong across the board</b><br><br><b>78.6</b> on average over ten benchmarks, one point behind the best open model we ran, which is 6 times larger</td>
+<td width="33%" valign="top"><b>5. Light, fast, cheap</b><br><br>0.85B, 1.7 GB, one GPU. <b>18 pages per second</b> on our engine, about $0.02 per 1,000 pages</td>
+<td width="33%" valign="top"><b>6. Easy to make your own</b><br><br>One fine-tuning run of <b>under 2 hours</b> on one GPU raised Korean tables by 9.9 points</td>
+</tr>
+</table>
+
 ![Mean score over ten OCR and RAG benchmarks against model size. AtOCR has 0.85B parameters and scores 78.6, marked by a solid blue line. The best open model tested, Chandra OCR 2, has 5.3B parameters and scores 79.4.](docs/assets/hero.png)
 
-<sub>Ten benchmarks, all models run by us. [How the mean is built](docs/TECHNICAL_REPORT.md#51-ten-benchmark-mean).</sub>
+<sub>All numbers are from our own runs except the public OHR-Bench ranking. The nested-table test is our own and mostly synthetic, and our engine is not public yet. [How the mean is built](docs/TECHNICAL_REPORT.md#51-ten-benchmark-mean).</sub>
 
 ## Why we built it
 
-OCR that works in a real product, and in RAG above all, has to meet several demands at once. High marks on a single leaderboard are not enough.
+OCR that works in a real product, and in RAG above all, has to be fast, cheap and accurate, handle every kind of content, and adapt easily to a new domain. High marks on a single leaderboard are not enough.
 
-| A product needs | What AtOCR offers |
-|---|---|
-| **Fast and cheap** | 0.85B parameters, 1.7 GB of weights, one GPU. 18 pages per second on our own engine, about $0.02 of GPU time per 1,000 pages ([details](#faster-serving)) |
-| **Accurate** | 78.6 on average over ten benchmarks. The best open model we ran, with 5.3B parameters, gets 79.4 |
-| **Every kind of content** | Text, merged and nested tables, formulas, charts, diagrams, checkboxes, photos, stamps and more |
-| **Good for RAG** | Best of five open models on our two-test RAG mean, 1st of 11 in both public OHR-Bench tables ([details](#built-for-rag)) |
-| **Easy to use** | One prompt for every image. No step that first has to find out what is on the page |
-| **Easy to adapt** | One fine-tuning run of under two hours on one GPU raised Korean tables by 9.9 points |
+So we built a model that is small enough to run cheaply, reads whatever a document contains, does well across many benchmarks, and is a good starting point for your own domain.
 
 ## One prompt for everything
 
