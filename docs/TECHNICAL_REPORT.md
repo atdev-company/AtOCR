@@ -58,7 +58,8 @@ Key information extraction into a JSON template, word and region boxes, question
 
 | Content | Output | Notes |
 |---|---|---|
-| Headings, paragraphs, lists, code | Markdown | Natural reading order, no translation, no summary |
+| Headings, paragraphs, lists | Markdown | Natural reading order, no translation, no summary |
+| Code | Plain text | No code fences |
 | Tables | `<table>` with `<tr>`, `<td>` | |
 | Merged cells | `rowspan`, `colspan` | Several header levels and row groups |
 | Tables inside tables | `<table>` inside `<td>` | More than one level |
@@ -74,7 +75,7 @@ Key information extraction into a JSON template, word and region boxes, question
 | Checkboxes | `<checkbox_selected>`, `<checkbox_unselected>` | With the printed label |
 | Page header, footer, number | `<page_header>`, `<page_footer>`, `<page_number>` | Easy to drop before indexing |
 
-A figure can hold these parts, in this order:
+A figure can hold these parts. All of them are optional, `picture_text` can appear more than once, and `figcaption` comes last when the title is printed below the figure:
 
 ```html
 <figure data-type="chart">
@@ -85,7 +86,7 @@ A figure can hold these parts, in this order:
 </figure>
 ```
 
-`picture_description` is the model's own reading. Everything else is transcribed. Keep the two apart when you quote numbers.
+`picture_description` is the model's own reading. Everything else is transcribed. Keep the two apart when you quote numbers. The [README](../README.md#output-format) has an example for each type.
 
 ### 3.2 Complex tables
 

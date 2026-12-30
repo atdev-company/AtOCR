@@ -3,7 +3,7 @@
 <p align="center"><b>OCR for real products, built for RAG</b><br>
 Small model, all-round player: 17 languages, any document image, one prompt, clean Markdown.</p>
 
-<p align="center"><a href="docs/TECHNICAL_REPORT.md">Technical report</a> · <a href="#built-for-rag">RAG</a> · <a href="#benchmarks">Benchmarks</a> · <a href="#languages">17 languages</a> · <a href="#quick-start">Quick start</a> · <a href="#fine-tune-it-for-your-domain">Fine-tuning</a> · <a href="https://github.com/atdev-company/AtOCRServe">Serving engine</a> · <a href="https://huggingface.co/atdev-company/AtOCR">Weights on Hugging Face</a></p>
+<p align="center"><a href="docs/TECHNICAL_REPORT.md">Technical report</a> · <a href="#built-for-rag">RAG</a> · <a href="#benchmarks">Benchmarks</a> · <a href="#languages">17 languages</a> · <a href="#quick-start">Quick start</a> · <a href="#output-format">Output format</a> · <a href="#fine-tune-it-for-your-domain">Fine-tuning</a> · <a href="https://github.com/atdev-company/AtOCRServe">Serving engine</a> · <a href="https://huggingface.co/atdev-company/AtOCR">Weights on Hugging Face</a></p>
 
 <table>
 <tr>
@@ -94,7 +94,7 @@ OvisOCR3 also does things AtOCR does not: field extraction, word boxes, translat
 
 | Content | What you get |
 |---|---|
-| Headings, text, lists, code | Markdown in reading order |
+| Headings, text, lists | Markdown in reading order |
 | **Merged cells** | HTML table with `rowspan` and `colspan` |
 | **Tables inside tables** | Nested `<table>` in the cell, more than one level deep |
 | Table titles and notes | `<caption>`, `<footnote>` |
@@ -105,6 +105,8 @@ OvisOCR3 also does things AtOCR does not: field extraction, word boxes, translat
 | Photos, infographics, maps, screenshots | Text in the picture and a description |
 | Stamps, signatures, logos, QR codes, barcodes | Typed figure with any text inside |
 | Page header, footer, page number | Own tags, easy to drop before indexing |
+
+Exact tags for every type, with examples: [Output format](#output-format).
 
 **Real output.** A table inside a table inside a table, with checkboxes above it:
 
@@ -746,6 +748,149 @@ For search indexes, drop headers, footers and picture descriptions, and flatten 
 
 ```bash
 python -m atocr.search output/ search/
+```
+
+## Output format
+
+The answer is one Markdown document in reading order, with HTML tags for everything Markdown cannot express. You do not ask for a type: whatever is on the page comes back in its own format.
+
+| On the page | Format in the answer |
+|---|---|
+| Heading | `#`, `##`, `###` |
+| Paragraph, list | Plain text, `- item`, `1. item` |
+| Code | Plain text, without code fences |
+| Formula | `$…$` in a line, `$$…$$` on its own, printed number as `\tag{3}` |
+| Table | `<table>` with `<tr>` and `<td>`, merged cells as `rowspan` and `colspan` |
+| Table inside a cell | `<table>` inside `<td>` |
+| Table title | `<caption>` as first child, `<caption data-position="below">` if printed under the table |
+| Note under a table | `<footnote>` after `</table>` |
+| Checkbox | `<checkbox_selected>label</checkbox_selected>`, `<checkbox_unselected>label</checkbox_unselected>` |
+| Page header, footer, number | `<page_header>`, `<page_footer>`, `<page_number>` |
+| Anything drawn or photographed | `<figure data-type="…">`, see below |
+
+### Figures
+
+| `data-type` | Used for | What is usually inside |
+|---|---|---|
+| `chart` | Bar, line, pie and other charts | Printed text, data table, description |
+| `flow_chart` | Flowcharts, diagrams, org charts | Every label on its own line, description. Arrows are not listed |
+| `natural_image` | Photos and illustrations | Description, text if there is any |
+| `infographic` | Infographics | Text, description |
+| `map` | Maps | Place names and labels |
+| `screenshot_from_computer` | Screenshots | Text on the screen |
+| `stamp`, `signature`, `logo` | Stamps, signatures, logos | Readable text, sometimes a description |
+| `qr_code`, `bar_code` | QR codes and barcodes | Printed text or a description. The code is not decoded |
+| `other` | Everything else | Text |
+
+Inside a figure:
+
+| Tag | Meaning | Written by |
+|---|---|---|
+| `<figcaption>` | Title printed on the page. First if printed above the figure, last if below | Transcribed |
+| `<picture_text>` | Text printed inside the picture. Can appear more than once | Transcribed |
+| `<table>` | The data of a chart, one row per category or point | Read from the chart |
+| `<picture_description>` | What the picture shows | **The model's own words** |
+
+### Examples
+
+The content is made up to show the format. Line breaks between table rows are added for reading.
+
+**Text, formula and page tags**
+
+```html
+<page_header>Annual Report 2025</page_header>
+
+## 2. Method
+
+The loss is defined as follows, where $n$ is the number of pages.
+
+$$
+L = \frac{1}{n} \sum_{i=1}^{n} l_i \tag{3}
+$$
+
+<page_number>12</page_number>
+```
+
+**Table with a title, merged cells and a note**
+
+```html
+<table border=1><caption>Table 2. Sales by region</caption>
+<tr><td rowspan="2">Region</td><td colspan="2">Sales</td></tr>
+<tr><td>2024</td><td>2025</td></tr>
+<tr><td>Seoul</td><td>120</td><td>135</td></tr></table>
+<footnote>Source: company data</footnote>
+```
+
+**Table inside a cell**
+
+```html
+<table border=1>
+<tr><td>Plan</td><td>Monthly price</td></tr>
+<tr><td>Basic</td><td>
+  <table border=1>
+  <tr><td>Age</td><td>Price</td></tr>
+  <tr><td>20</td><td>29,230</td></tr></table></td></tr>
+</table>
+```
+
+**Checkboxes**
+
+```html
+Pharmacy nearby: <checkbox_selected>Yes</checkbox_selected> <checkbox_unselected>No</checkbox_unselected>
+```
+
+**Chart**
+
+```html
+<figure data-type="chart">
+<picture_text>Share by industry</picture_text>
+<table border=1>
+<tr><td>Industry</td><td>Share</td></tr>
+<tr><td>Construction</td><td>37.7%</td></tr>
+<tr><td>Services</td><td>20.6%</td></tr></table>
+<picture_description>Pie chart of shares by industry. Construction is the largest with 37.7%.</picture_description>
+<figcaption>Figure 1. Industry mix</figcaption>
+</figure>
+```
+
+**Flowchart**
+
+```html
+<figure data-type="flow_chart">
+<picture_text>Request
+Review
+Approval</picture_text>
+<picture_description>Three steps from request to approval.</picture_description>
+</figure>
+```
+
+**Stamp**
+
+```html
+<figure data-type="stamp">
+<picture_text>APPROVED</picture_text>
+</figure>
+```
+
+### Working with the output
+
+- **Every part of a figure is optional.** Some charts come back with their text only, without a data table. Check that a tag is there before you use it.
+- **Header cells are mostly `<td>`.** `<th>` is rare, so take the first rows as the header.
+- **Unknown `data-type`?** Treat it as `other`. In rare cases the model writes a type that is not in the list.
+- **Do not quote numbers from `<picture_description>`.** Take them from the table or the text.
+- **For search,** `python -m atocr.search output/ search/` drops page tags and descriptions, unwraps figures and flattens nested tables.
+
+Read the data of every chart:
+
+```python
+from pathlib import Path
+from bs4 import BeautifulSoup  # pip install beautifulsoup4
+
+page = BeautifulSoup(Path("page.md").read_text(encoding="utf-8"), "html.parser")
+for figure in page.find_all("figure", {"data-type": "chart"}):
+    if figure.table:
+        for row in figure.table.find_all("tr"):
+            print([cell.get_text(" ", strip=True) for cell in row.find_all(["td", "th"])])
 ```
 
 ## Faster serving
