@@ -749,4 +749,4 @@ olmOCR-Bench stays the same: 79.35 on our engine, 79.28 on vLLM. vLLM ran with o
 
 ## License and credits
 
-AtOCR is fine-tuned from [OvisOCR3](https://huggingface.co/ATH-MaaS/OvisOCR3) (Apache-2.0), which builds on Qwen3.5-0.8B. The license of this repository and its weights will be announced with the release. Thanks to the authors of every benchmark above.
+AtOCR is fine-tuned from [OvisOCR3](https://huggingface.co/ATH-MaaS/OvisOCR3) (Apache-2.0), which builds on Qwen3.5-0.8B. The license of this repository and its weights will be announced here. Thanks to the authors of every benchmark above.
