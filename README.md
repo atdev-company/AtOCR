@@ -757,7 +757,7 @@ The answer is one Markdown document in reading order, with HTML tags for everyth
 | On the page | Format in the answer |
 |---|---|
 | Heading | `#`, `##`, `###` |
-| Paragraph, list | Plain text, `- item`, `1. item` |
+| Paragraph, list | Plain text, `- item` or `• item`, `1. item` |
 | Code | Plain text, without code fences |
 | Formula | `$…$` in a line, `$$…$$` on its own, printed number as `\tag{3}` |
 | Table | `<table>` with `<tr>` and `<td>`, merged cells as `rowspan` and `colspan` |
@@ -791,7 +791,96 @@ Inside a figure:
 | `<table>` | The data of a chart, one row per category or point | Read from the chart |
 | `<picture_description>` | What the picture shows | **The model's own words** |
 
-### Examples
+### Example: every content type on one page
+
+One page, one prompt, one answer.
+
+<img src="docs/assets/example_all.png" width="640" alt="Sample page with a header, headings, a list, a numbered formula, a table with merged cells and an inner table, a bar chart, a flowchart, checkboxes, a picture, a stamp, a signature, a QR code, a footer and a page number">
+
+What the model wrote, with line breaks added between table rows:
+
+```html
+<page_header>Sample Archive Office · Yearly Report 2025</page_header>
+
+# Scanning Report 2025
+
+This sample page puts every kind of content on one sheet. The archive scanned 224 thousand pages this year.
+
+• All paper files are now digital
+• Two new scanners were installed
+
+## 1. Error rate
+
+The error rate $E$ compares wrong letters $w$ with all letters $n$:
+
+$$
+E = \frac{W}{n} \times 100 \tag{1}
+$$
+
+## 2. Results
+
+<table border=1><caption>Table 1. Pages and prices by department</caption>
+<tr><td rowspan="2">Department</td><td colspan="2">Pages (thousands)</td><td rowspan="2">Price list</td></tr>
+<tr><td>2024</td><td>2025</td></tr>
+<tr><td>Legal</td><td>80</td><td>96</td><td><table border=1>
+<tr><td>Size</td><td>Price</td></tr>
+<tr><td>A4</td><td>$0.10</td></tr>
+<tr><td>A3</td><td>$0.18</td></tr></table></td></tr>
+<tr><td>Finance</td><td>104</td><td>128</td><td>Same as Legal</td></tr></table>
+<footnote>Note: prices are per page, without tax.</footnote>
+
+<figure data-type="chart">
+<picture_text>Pages scanned (thousands)</picture_text>
+<table border=1>
+<tr><td>Category</td><td>Pages scanned (thousands)</td></tr>
+<tr><td>Q1</td><td>42</td></tr>
+<tr><td>Q2</td><td>58</td></tr>
+<tr><td>Q3</td><td>51</td></tr>
+<tr><td>Q4</td><td>73</td></tr></table>
+<figcaption>Figure 1. Pages per quarter</figcaption>
+</figure>
+
+<figure data-type="flow_chart">
+<picture_text>Receive
+Scan
+Check
+Archive</picture_text>
+<picture_description>4 stages, in which "Check" leads to "Archive".</picture_description>
+<figcaption>Figure 2. How a file is processed</figcaption>
+</figure>
+
+## 3. Approval
+
+Files stored off-site: <checkbox_selected>Yes</checkbox_selected> <checkbox_unselected>No</checkbox_unselected>
+
+<figure data-type="natural_image">
+<picture_description>A top-down view of a red house with a brown roof and a white door, sitting on a green hill. The house is surrounded by two large blue mountains, and the sky is a light blue.</picture_description>
+<figcaption>Figure 3. The archive building</figcaption>
+</figure>
+
+<figure data-type="stamp">
+<picture_text>APPROVED</picture_text>
+<picture_description>Stamp</picture_description>
+</figure>
+
+<figure data-type="signature">
+<picture_description>Signature</picture_description>
+</figure>
+
+Signature of the director
+
+<figure data-type="qr_code">
+<picture_description>QR code</picture_description>
+</figure>
+
+For demonstration only
+
+<page_number>7</page_number>
+```
+
+The page is made up, and the answer is shown with its mistakes. The `w` in the fraction became `W`, the footer line "For demonstration only" came back without its `<page_footer>` tag, and the picture is not a top-down view and shows no door.
+
+### Examples by type
 
 The content is made up to show the format. Line breaks between table rows are added for reading.
 
@@ -876,6 +965,7 @@ Approval</picture_text>
 
 - **Every part of a figure is optional.** Some charts come back with their text only, without a data table. Check that a tag is there before you use it.
 - **Header cells are mostly `<td>`.** `<th>` is rare, so take the first rows as the header.
+- **Inner tables need some space around them.** If an inner table almost touches the borders of its cell, it can come back as extra rows and columns of the outer table.
 - **Unknown `data-type`?** Treat it as `other`. In rare cases the model writes a type that is not in the list.
 - **Do not quote numbers from `<picture_description>`.** Take them from the table or the text.
 - **For search,** `python -m atocr.search output/ search/` drops page tags and descriptions, unwraps figures and flattens nested tables.
@@ -936,6 +1026,7 @@ It needs Linux, an A100 80 GB, Python 3.12 and the CUDA toolkit. The endpoint sp
 - **OmniDocBench v1.6.** 2.8 points below OvisOCR3. We gave that up for more content types.
 - **Tiny text in pictures**, such as maps, engineering drawings and page thumbnails.
 - **Diagrams.** You get the labels, not the arrows between them.
+- **Inner tables without a margin.** They can be read as split cells of the outer table.
 - **One page at a time.** Tables that run over several pages are not joined.
 
 ## License and credits

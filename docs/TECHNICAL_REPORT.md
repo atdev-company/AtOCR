@@ -421,6 +421,7 @@ Limits of the engine: A100 80 GB only, this model only, one image and one text p
 - **Old scans.** 38.6 on that part of olmOCR-Bench.
 - **Small text in pictures**, such as maps, engineering drawings and page thumbnails.
 - **Real charts.** 46.9 against 96.4 on synthetic ones. Values that are not printed have to be estimated from the picture.
+- **Inner tables without a margin.** On one sample page the inner table was read as split cells when it sat 6 px from the cell borders. With 12 px, all 9 readings of five versions of the page kept it nested.
 - **Photo descriptions** are the weakest content type.
 - **Diagrams** come out as labels without the connections.
 - **Loops** are rare but not gone. Watch for answers that stop with `finish_reason` `length`.
