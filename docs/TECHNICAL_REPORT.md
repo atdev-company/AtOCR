@@ -1,11 +1,11 @@
-# atocr technical report
+# AtOCR technical report
 
 *December 2026. [Back to the README](../README.md)*
 
 **In short**
 
-- atocr is a 0.85B vision-language model that turns a document image into Markdown. It is fine-tuned from OvisOCR3.
-- **The main difference from OvisOCR3: atocr reads more kinds of content, and needs only one prompt for all of them.** OvisOCR3 uses a different prompt for each task, so a pipeline has to know what is in the image before it can ask.
+- AtOCR is a 0.85B vision-language model that turns a document image into Markdown. It is fine-tuned from OvisOCR3.
+- **The main difference from OvisOCR3: AtOCR reads more kinds of content, and needs only one prompt for all of them.** OvisOCR3 uses a different prompt for each task, so a pipeline has to know what is in the image before it can ask.
 - Over ten OCR and RAG benchmarks it averages 78.6. OvisOCR3 averages 78.6 with its better mode chosen per benchmark, and the best open model we ran, with 5.3B parameters, 79.4.
 - **It is strongest in RAG:** first of five open models on the mean of two RAG tests, and first of 11 in both public OHR-Bench tables.
 - One adaptation run of under two hours on one GPU raised Korean tables by 9.9 points on held-out pages.
@@ -20,7 +20,7 @@ OCR in production, and in RAG in particular, has to be fast, cheap and accurate,
 
 OvisOCR3 ([model card](https://huggingface.co/ATH-MaaS/OvisOCR3), Apache-2.0) is a strong 0.8B model. Its abilities are chosen through task-specific prompts, and it ships 18 prompt files.
 
-| You want | OvisOCR3 | atocr |
+| You want | OvisOCR3 | AtOCR |
 |---|---|---|
 | A page as Markdown | `document_markdown`: charts and pictures become image links | The one prompt |
 | Picture descriptions | `figure_captioning`: JSON with an English caption, Mermaid for flowcharts | The one prompt, description in the page |
@@ -32,7 +32,7 @@ OvisOCR3 ([model card](https://huggingface.co/ATH-MaaS/OvisOCR3), Apache-2.0) is
 
 With one prompt per task, a pipeline for unknown documents needs these steps: find out what the image is, choose the prompt, for mixed pages cut out charts and pictures and send them again, and finally merge Markdown and JSON. Each step costs time, and each can go wrong. A wrong guess in the first step gives the wrong output for the whole image.
 
-atocr takes any image with the same instruction and returns one Markdown document. That holds for a full page, a single chart, a photo, a form, and a page that mixes all of them.
+AtOCR takes any image with the same instruction and returns one Markdown document. That holds for a full page, a single chart, a photo, a form, and a page that mixes all of them.
 
 - **Less code.** No classifier, no routing table, no merging of formats.
 - **Fewer calls.** A page with three charts is one request, not four.
@@ -48,7 +48,7 @@ Scores for images with one kind of content and for mixed images, same model and 
 
 Text, tables and checkboxes hold up on mixed pages. Charts, photos and infographics lose points. Part of that is the test itself, since more of the mixed pages are real documents. There were only 24 single-table and 6 single-checkbox images, so those two cells are rough.
 
-### 2.2 What OvisOCR3 does that atocr does not
+### 2.2 What OvisOCR3 does that AtOCR does not
 
 Key information extraction into a JSON template, word and region boxes, question answering, translation, and joining a table across pages. If you need those, use OvisOCR3.
 
@@ -95,7 +95,7 @@ Table score on the same pages of our in-house test (0 to 100, structure and text
 
 | | Tables with merged cells (190) | 8 or more merged cells (92) | Tables inside tables (63) |
 |---|---:|---:|---:|
-| **atocr (0.85B)** | 94.3 | **94.8** | **98.6** |
+| **AtOCR (0.85B)** | 94.3 | **94.8** | **98.6** |
 | MinerU2.5-Pro (1.2B) | **94.8** | 94.3 | 53.7 |
 | OvisOCR3 (0.85B) | 94.6 | 94.1 | 56.4 |
 | PaddleOCR-VL-1.6 (0.96B) | 93.9 | 92.7 | 54.8 |
@@ -108,7 +108,7 @@ Table score on the same pages of our in-house test (0 to 100, structure and text
 | olmOCR-2-7B (8.3B) | 78.2 | 72.8 | 48.1 |
 | Xiaomi-OCR-0 (0.87B) | 75.1 | 73.0 | 48.0 |
 
-On merged cells atocr is level with the best. Tables inside tables are where it stands apart. 62 of those 63 pages are synthetic, so real documents may be harder.
+On merged cells AtOCR is level with the best. Tables inside tables are where it stands apart. 62 of those 63 pages are synthetic, so real documents may be harder.
 
 ### 3.3 Examples
 
@@ -193,7 +193,7 @@ Benchmarks were never used for training. Training pages were checked against the
 
 ## 5. Evaluation
 
-Unless noted, atocr reads each page once, with greedy decoding and no retry.
+Unless noted, AtOCR reads each page once, with greedy decoding and no retry.
 
 ### 5.1 Ten-benchmark mean
 
@@ -208,7 +208,7 @@ The chart in the README uses the ten benchmarks for which we ran all of these mo
 | MinerU2.5-Pro | 1.2B | **78.8** | 95.3 | 95.0 | 82.7 | 76.5 | 89.2 | 76.0 | 77.2 | 83.2 | 30.6 | 82.5 |
 | BizOnAI-OCR | 8.8B | **78.7** | 87.1 | 87.6 | 82.9 | 73.9 | 88.0 | 78.0 | 73.9 | 89.4 | 42.3 | 84.2 |
 | OvisOCR3 | 0.85B | **78.6** | 96.7 | 96.5 | 82.3 | 81.6 | 91.7 | 58.8 | 77.5 | 85.0 | 32.6 | 83.8 |
-| **atocr** | 0.85B | **78.6** | **93.9** | **94.1** | **79.4** | **80.6** | **91.9** | **77.9** | **68.4** | **86.9** | **26.5** | **86.1** |
+| **AtOCR** | 0.85B | **78.6** | **93.9** | **94.1** | **79.4** | **80.6** | **91.9** | **77.9** | **68.4** | **86.9** | **26.5** | **86.1** |
 | dots.mocr | 3.0B | **78.5** | 93.2 | 93.4 | 84.5 | 75.9 | 89.3 | 78.4 | 75.9 | 87.5 | 23.7 | 83.5 |
 | olmOCR-2-7B | 8.3B | **76.7** | 86.2 | 86.0 | 81.9 | 74.9 | 95.1 | 74.3 | 60.8 | 91.2 | 34.6 | 82.2 |
 | LightOnOCR-3 | 0.85B | **74.2** | 89.8 | 89.5 | 83.4 | 73.8 | 89.5 | 72.4 | 74.5 | 74.4 | 20.6 | 74.3 |
@@ -217,9 +217,9 @@ The chart in the README uses the ten benchmarks for which we ran all of these mo
 
 What to know when reading it:
 
-- **One prompt for atocr, a choice for OvisOCR3.** OvisOCR3 gets its better mode on olmOCR-Bench and KoOCR-Bench. In its default Markdown mode everywhere it averages 76.8.
-- **KDoc.** atocr is scored after removing the parts it tags as page header or footer. Without that it gets 60.6 instead of 77.9, and its mean falls to 76.8. OvisOCR3 was scored in its default mode, which has no such tags.
-- **KO-OCRAG** has only 9 or 10 public pages. Without it, atocr averages 84.4, dots.mocr 84.6, MinerU2.5-Pro 84.2 and Chandra OCR 2 83.3.
+- **One prompt for AtOCR, a choice for OvisOCR3.** OvisOCR3 gets its better mode on olmOCR-Bench and KoOCR-Bench. In its default Markdown mode everywhere it averages 76.8.
+- **KDoc.** AtOCR is scored after removing the parts it tags as page header or footer. Without that it gets 60.6 instead of 77.9, and its mean falls to 76.8. OvisOCR3 was scored in its default mode, which has no such tags.
+- **KO-OCRAG** has only 9 or 10 public pages. Without it, AtOCR averages 84.4, dots.mocr 84.6, MinerU2.5-Pro 84.2 and Chandra OCR 2 83.3.
 - **KoOHR-lite** is our own test. The other nine are public.
 - Differences under one point between models are too small to rank them.
 
@@ -227,7 +227,7 @@ What to know when reading it:
 
 ### 5.2 Content types
 
-790 pages of our in-house test, the same pages for every model. This test uses our output format and part of our page generators, so atocr has a home advantage. For the other models we converted their output to our format and took the best of the setups we tried. Diagrams, infographics and stamps are left out because their score depends on our own type names.
+790 pages of our in-house test, the same pages for every model. This test uses our output format and part of our page generators, so AtOCR has a home advantage. For the other models we converted their output to our format and took the best of the setups we tried. Diagrams, infographics and stamps are left out because their score depends on our own type names.
 
 ![Scores by content type](assets/content.png)
 
@@ -235,7 +235,7 @@ The split into real and synthetic pages shows how large the home advantage is:
 
 | Model | Text, real (153) | Text, synthetic (332) | Tables, real (72) | Tables, synthetic (175) | Charts, real (36) | Charts, synthetic (201) | Photos, real (103) | Photos, synthetic (76) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| **atocr** | **78.4** | **96.9** | **84.0** | **98.2** | **46.9** | **96.4** | **37.7** | **61.6** |
+| **AtOCR** | **78.4** | **96.9** | **84.0** | **98.2** | **46.9** | **96.4** | **37.7** | **61.6** |
 | Chandra OCR 2 | 81.7 | 93.3 | 85.1 | 93.5 | 64.7 | 91.0 | 35.0 | 54.1 |
 | Qwen3-VL-8B | 64.6 | 70.5 | 77.1 | 83.8 | 35.1 | 81.0 | 25.7 | 49.8 |
 | BizOnAI-OCR | 81.9 | 92.7 | 80.6 | 90.3 | 4.0 | 8.2 | 35.9 | 56.9 |
@@ -248,22 +248,22 @@ The split into real and synthetic pages shows how large the home advantage is:
 | Unlimited-OCR | 80.2 | 81.5 | 80.6 | 91.6 | 0.0 | 0.0 | 0.0 | 0.0 |
 | Xiaomi-OCR-0 | 65.4 | 59.1 | 69.2 | 75.9 | 0.0 | 0.0 | 0.0 | 0.0 |
 
-On real pages Chandra OCR 2 is clearly better at charts. Six models are ahead of atocr on text, by up to 4 points, and four on tables, by up to 3. What atocr adds is coverage: it is the smallest model here that handles all of these types. The checkbox column has 6 real pages and the nested-table column only one, so they are not shown.
+On real pages Chandra OCR 2 is clearly better at charts. Six models are ahead of AtOCR on text, by up to 4 points, and four on tables, by up to 3. What AtOCR adds is coverage: it is the smallest model here that handles all of these types. The checkbox column has 6 real pages and the nested-table column only one, so they are not shown.
 
-In a public test, the chart questions of OHR-Bench, atocr reaches 55.0 and OvisOCR3 22.3 in its default mode.
+In a public test, the chart questions of OHR-Bench, AtOCR reaches 55.0 and OvisOCR3 22.3 in its default mode.
 
 ### 5.3 All rankings
 
 The rank comes from the public ranking where there is one, and from our own runs where there is not.
 
-| Benchmark | atocr | Rank | Ranked against | Best in that ranking |
+| Benchmark | AtOCR | Rank | Ranked against | Best in that ranking |
 |---|---:|---:|---|---|
 | **Document OCR** | | | | |
 | OmniDocBench v1.6 | 93.87 | **19** / 46 | public ranking | Uzhi-OCR Luma 3.1 97.52 |
 | OmniDocBench v1.5 | 94.08 | **3** / 42 | public ranking | PaddleOCR-VL-1.5 94.50 |
 | MDPBench | 88.4 | **4** / 45 | public ranking | PaddleOCR-VL-1.8 90.8 |
 | olmOCR-Bench | 79.4 | **8** / 18 | public ranking | Infinity-Parser2-Pro (self-reported) 87.6 |
-| CC-OCR (3 document tracks) | 80.58 | **1** / 10 | public ranking | atocr 80.58 |
+| CC-OCR (3 document tracks) | 80.58 | **1** / 10 | public ranking | AtOCR 80.58 |
 | CORD receipts (CC-OCR) | 91.94 | **5** / 17 | public ranking | Gemini-1.5-Pro 94.77 |
 | InduOCRBench, OCR | 73.73 | **7** / 16 | public ranking | PaddleOCR-VL-1.5 79.01 |
 | **Korean OCR** | | | | |
@@ -273,8 +273,8 @@ The rank comes from the public ranking where there is one, and from our own runs
 | NVIDIA OCR-Synthetic (Korean) | 0.362 ↓ | **3** / 6 | public ranking | Nemotron OCR v2 (multilingual) 0.047 |
 | KO-OCRAG (Korean) | 26.50 | **12** / 18 | public ranking | Gemini-2.5-pro 65.31 |
 | **RAG on OCR output** | | | | |
-| OHR-Bench, retrieval (RAG) | 62.3 | **1** / 11 | public ranking | atocr 62.3 |
-| OHR-Bench, answers (RAG) | 35.9 | **1** / 11 | public ranking | atocr 35.9 |
+| OHR-Bench, retrieval (RAG) | 62.3 | **1** / 11 | public ranking | AtOCR 62.3 |
+| OHR-Bench, answers (RAG) | 35.9 | **1** / 11 | public ranking | AtOCR 35.9 |
 | KoOHR-lite (Korean RAG, ours) | 86.14 | **3** / 15 | our own runs | Claude Sonnet 5.5 (API) 90.10 |
 | Allganize RAG (Korean) | 82.58 | **2** / 3 | our own runs | OvisOCR3 82.75 |
 | InduOCRBench, RAG | 69.5 | **2** / 2 | our own runs | OvisOCR3 71.5 |
@@ -283,25 +283,25 @@ Three of the high ranks need care. The CC-OCR table only has older general model
 
 ### 5.4 RAG
 
-RAG needs more than correct letters. The search has to find the right passage, and the language model has to understand it. atocr keeps the structure of a page: merged and nested tables stay tables, charts become data, and headers and footers are tagged so that they can be dropped.
+RAG needs more than correct letters. The search has to find the right passage, and the language model has to understand it. AtOCR keeps the structure of a page: merged and nested tables stay tables, charts become data, and headers and footers are tagged so that they can be dropped.
 
 Two RAG tests were run on several models with the same search setup: OHR-Bench retrieval (8,498 questions, English and Chinese) and KoOHR-lite (303 questions, Korean). They ask how much of the evidence, or how often the answer, is in the top two search results.
 
-![Mean of two RAG tests. Claude Sonnet 5.5 76.3, Claude Haiku 5.5 75.4, atocr 74.2, BizOnAI-OCR 72.8, Chandra OCR 2 72.1, OvisOCR3 71.9, dots.mocr 71.5.](assets/rag.png)
+![Mean of two RAG tests. Claude Sonnet 5.5 76.3, Claude Haiku 5.5 75.4, AtOCR 74.2, BizOnAI-OCR 72.8, Chandra OCR 2 72.1, OvisOCR3 71.9, dots.mocr 71.5.](assets/rag.png)
 
 | Model | Size | OHR-Bench retrieval | KoOHR-lite | Mean |
 |---|---:|---:|---:|---:|
 | Claude Sonnet 5.5 (API) | not public | 62.5 | 90.1 | 76.3 |
 | Claude Haiku 5.5 (API) | not public | 62.6 | 88.1 | 75.4 |
-| **atocr** | 0.85B | **62.3** | **86.1** | **74.2** |
+| **AtOCR** | 0.85B | **62.3** | **86.1** | **74.2** |
 | BizOnAI-OCR | 8.8B | 61.4 | 84.2 | 72.8 |
 | Chandra OCR 2 | 5.3B | 62.7 | 81.5 | 72.1 |
 | OvisOCR3 | 0.85B | 59.9 | 83.8 | 71.9 |
 | dots.mocr | 3.0B | 59.6 | 83.5 | 71.5 |
 
-atocr is first among the five open models, by 1.4 points over the next one. On all five RAG tests we have:
+AtOCR is first among the five open models, by 1.4 points over the next one. On all five RAG tests we have:
 
-| RAG test | atocr | OvisOCR3 | Where atocr stands |
+| RAG test | AtOCR | OvisOCR3 | Where AtOCR stands |
 |---|---:|---:|---|
 | OHR-Bench, retrieval | **62.3** | 59.9 | 1st of 11 in the public ranking |
 | OHR-Bench, answers | **35.9** | 34.3 | 1st of 11 in the public ranking |
@@ -312,11 +312,11 @@ atocr is first among the five open models, by 1.4 points over the next one. On a
 
 What to know when reading it:
 
-- Only atocr and OvisOCR3 were run on all five tests. On OHR-Bench retrieval alone, Chandra OCR 2 gets 62.7 in our setup, which is level with atocr. The official OHR-Bench rows did not get our table conversion, which favours atocr there. OvisOCR3 was run with its page prompt; with a separate pass for every chart it reaches 62.0 on OHR-Bench retrieval.
-- KoOHR-lite is our own small test, and we used it to follow progress during development. That can favour atocr.
+- Only AtOCR and OvisOCR3 were run on all five tests. On OHR-Bench retrieval alone, Chandra OCR 2 gets 62.7 in our setup, which is level with AtOCR. The official OHR-Bench rows did not get our table conversion, which favours AtOCR there. OvisOCR3 was run with its page prompt; with a separate pass for every chart it reaches 62.0 on OHR-Bench retrieval.
+- KoOHR-lite is our own small test, and we used it to follow progress during development. That can favour AtOCR.
 - The five tests use different scales, so their mean is only a rough summary.
-- KO-OCRAG is not in the list. In spite of its name it scores transcription and captions, not search or answers. atocr is 12th of 18 there.
-- InduOCRBench RAG is the one test where atocr is clearly behind OvisOCR3, by 2.0 points.
+- KO-OCRAG is not in the list. In spite of its name it scores transcription and captions, not search or answers. AtOCR is 12th of 18 there.
+- InduOCRBench RAG is the one test where AtOCR is clearly behind OvisOCR3, by 2.0 points.
 
 ## 6. Adapting it to a domain
 
@@ -333,7 +333,7 @@ We tested adaptation with real Korean, Chinese and English documents.
 | Chinese text (150 pages) | 94.16 | 94.62 | +0.46 | −1.44 to +2.06 |
 | English text (100 pages) | 92.11 | 92.39 | +0.27 | −0.95 to +1.40 |
 
-The reference answers were written by a larger model that corrected drafts, some of them from atocr, so the absolute scores may lean its way. The change between the two rows is what counts.
+The reference answers were written by a larger model that corrected drafts, some of them from AtOCR, so the absolute scores may lean its way. The change between the two rows is what counts.
 
 | Did the rest suffer? | Before | After |
 |---|---:|---:|
@@ -364,15 +364,15 @@ All 1,403 pages of olmOCR-Bench, 1,800 pixels on the long side, 512 requests in 
 
 | Model on one A100 80 GB | Size | Pages per second | Seconds for 1,403 pages | GPU cost per 1,000 pages |
 |---|---:|---:|---:|---:|
-| **atocr, our engine** | 0.85B | **18.2** | **77** | **$0.023** |
+| **AtOCR, our engine** | 0.85B | **18.2** | **77** | **$0.023** |
 | Xiaomi-OCR-0 | 0.87B | 5.4 | 260 | $0.077 |
 | OvisOCR3 | 0.85B | 5.3 | 262 | $0.078 |
-| atocr, vLLM | 0.85B | 5.0 | 281 | $0.083 |
+| AtOCR, vLLM | 0.85B | 5.0 | 281 | $0.083 |
 | LightOnOCR-3 | 0.85B | 4.5 | 310 | $0.092 |
 
-On the same serving software, small models are all about equally fast. The serving engine makes the difference: **3.6 times the speed for the same atocr weights.** The accuracy stays the same: 79.35 on olmOCR-Bench with our engine, 79.28 on vLLM in this test.
+On the same serving software, small models are all about equally fast. The serving engine makes the difference: **3.6 times the speed for the same AtOCR weights.** The accuracy stays the same: 79.35 on olmOCR-Bench with our engine, 79.28 on vLLM in this test.
 
-Conditions: vLLM 0.31.0 with one process and 256 sequences, otherwise default settings. Each model used its official prompt and image size. atocr was timed twice in each setup (77.2 and 76.9 s, 275.5 and 285.7 s) and the others once. Other jobs were using part of the CPU. Costs assume $1.50 per GPU hour and a fully busy GPU, and leave out the rest of the server.
+Conditions: vLLM 0.31.0 with one process and 256 sequences, otherwise default settings. Each model used its official prompt and image size. AtOCR was timed twice in each setup (77.2 and 76.9 s, 275.5 and 285.7 s) and the others once. Other jobs were using part of the CPU. Costs assume $1.50 per GPU hour and a fully busy GPU, and leave out the rest of the server.
 
 MinerU2.5-Pro (1.2B) is not in the table. With its official two-step client and repeat filter on vLLM 0.27.1 it read 1.0 page per second, but the filter, not the GPU, set that pace. We did not tune it, so the number says little about the model.
 
@@ -410,13 +410,13 @@ Limits of the engine: A100 80 GB only, this model only, one image and one text p
 
 ## Appendix: all benchmark tables
 
-Every table lists the public ranking with atocr placed in it. Where we also ran other models ourselves, those rows are in the fold-out below it. As of 2026-12-30.
+Every table lists the public ranking with AtOCR placed in it. Where we also ran other models ourselves, those rows are in the fold-out below it. As of 2026-12-30.
 
 ### OmniDocBench v1.6
 
 1,651 English and Chinese pages. Overall score from text, formulas and tables. Below our base OvisOCR3 (96.66, own run): the price of adding Korean, charts and figures.
 
-**Public ranking: atocr is 19 of 46.**
+**Public ranking: AtOCR is 19 of 46.**
 
 | # | Model | Size | Overall | Text edit dist. ↓ | Formula CDM | Table TEDS | Reading order ↓ |
 |---:|---|---:|---:|---:|---:|---:|---:|
@@ -438,7 +438,7 @@ Every table lists the public ranking with atocr placed in it. Where we also ran 
 | 16 | PaddleOCR-VL | 0.9B | 94.18 | 0.040 | 95.91 | 90.65 | 0.135 |
 | 17 | Unlimited-OCR | 3B | 94.00 | 0.039 | 95.72 | 90.21 | 0.128 |
 | 18 | Qianfan-OCR | 4B | 93.90 | 0.040 | 95.08 | 90.53 | 0.130 |
-| **19** | **atocr** | **0.85B** | **93.87** | **0.038** | **95.95** | **89.43** | **0.130** |
+| **19** | **AtOCR** | **0.85B** | **93.87** | **0.038** | **95.95** | **89.43** | **0.130** |
 | 20 | Youtu-Parsing | 2.5B | 93.74 | 0.044 | 93.63 | 92.02 | 0.116 |
 | 21 | Ovis2.6-30B-A3B | 30B | 93.70 | 0.035 | 95.17 | 89.44 | 0.135 |
 | 22 | Logics-Parsing-v2 | 4B | 93.33 | 0.041 | 95.65 | 88.42 | 0.137 |
@@ -470,7 +470,7 @@ Every table lists the public ranking with atocr placed in it. Where we also ran 
 Source of the public scores: [OmniDocBench v1.6](https://github.com/opendatalab/OmniDocBench).
 
 <details>
-<summary>Same benchmark, only models we ran ourselves: atocr is 5 of 13</summary>
+<summary>Same benchmark, only models we ran ourselves: AtOCR is 5 of 13</summary>
 
 | # | Model | Size | Overall | Text edit dist. ↓ | Formula CDM | Table TEDS | Reading order ↓ |
 |---:|---|---:|---:|---:|---:|---:|---:|
@@ -478,7 +478,7 @@ Source of the public scores: [OmniDocBench v1.6](https://github.com/opendatalab/
 | 2 | OvisOCR2 | 0.85B | 96.55 | – | – | – | – |
 | 3 | MinerU2.5-Pro | 1.2B | 95.32 | 0.039 | 96.42 | 93.42 | 0.128 |
 | 4 | Unlimited-OCR | 3.3B | 93.92 | 0.046 | 96.47 | 89.89 | 0.133 |
-| **5** | **atocr** | **0.85B** | **93.87** | **0.038** | **95.95** | **89.43** | **0.130** |
+| **5** | **AtOCR** | **0.85B** | **93.87** | **0.038** | **95.95** | **89.43** | **0.130** |
 | 6 | dots.mocr | 3.0B | 93.24 | 0.041 | 93.23 | 90.55 | 0.128 |
 | 7 | Claude Sonnet 5.5 (API) | – | 92.81 | 0.060 | 93.26 | 91.15 | 0.146 |
 | 8 | Chandra OCR 2 | 5.3B | 92.35 | 0.062 | 95.33 | 87.92 | 0.151 |
@@ -494,13 +494,13 @@ Source of the public scores: [OmniDocBench v1.6](https://github.com/opendatalab/
 
 1,355 pages. Scored differently from v1.6, so the two versions do not compare. The official table has not been updated since 2026-03-31, so recent models are missing. Our formula score comes from the v1.6 scorer, which tends to be higher.
 
-**Public ranking: atocr is 3 of 42.**
+**Public ranking: AtOCR is 3 of 42.**
 
 | # | Model | Size | Overall | Text edit dist. ↓ | Formula CDM | Table TEDS | Reading order ↓ |
 |---:|---|---:|---:|---:|---:|---:|---:|
 | 1 | PaddleOCR-VL-1.5 | 0.9B | 94.50 | 0.035 | 94.21 | 92.76 | 0.042 |
 | 2 | GLM-OCR | 0.9B | 94.35 | 0.045 | 93.65 | 93.89 | 0.047 |
-| **3** | **atocr** | **0.85B** | **94.08** | **0.038** | **96.54** | **89.46** | **0.039** |
+| **3** | **AtOCR** | **0.85B** | **94.08** | **0.038** | **96.54** | **89.46** | **0.039** |
 | 4 | Youtu-Parsing | 2.5B | 93.37 | 0.042 | 91.22 | 93.10 | 0.026 |
 | 5 | PaddleOCR-VL | 0.9B | 92.86 | 0.035 | 91.22 | 90.89 | 0.043 |
 | 6 | Logics-Parsing-v2 | 4B | 92.56 | 0.043 | 91.41 | 90.54 | 0.044 |
@@ -544,14 +544,14 @@ Source of the public scores: [OmniDocBench v1.6](https://github.com/opendatalab/
 Source of the public scores: [OmniDocBench v1.5](https://github.com/opendatalab/OmniDocBench/tree/v1_5).
 
 <details>
-<summary>Same benchmark, only models we ran ourselves: atocr is 4 of 12</summary>
+<summary>Same benchmark, only models we ran ourselves: AtOCR is 4 of 12</summary>
 
 | # | Model | Size | Overall | Text edit dist. ↓ | Formula CDM | Table TEDS | Reading order ↓ |
 |---:|---|---:|---:|---:|---:|---:|---:|
 | 1 | OvisOCR2 | 0.85B | 96.52 | 0.027 | 97.80 | 94.42 | – |
 | 2 | OvisOCR3 | 0.85B | 96.46 | 0.028 | 97.62 | 94.58 | – |
 | 3 | MinerU2.5-Pro | 1.2B | 95.05 | 0.039 | 95.63 | 93.45 | 0.043 |
-| **4** | **atocr** | **0.85B** | **94.08** | **0.038** | **96.54** | **89.46** | **0.039** |
+| **4** | **AtOCR** | **0.85B** | **94.08** | **0.038** | **96.54** | **89.46** | **0.039** |
 | 5 | Unlimited-OCR | 3.3B | 94.05 | 0.046 | 96.11 | 90.67 | 0.051 |
 | 6 | dots.mocr | 3.0B | 93.44 | 0.036 | 93.53 | 90.40 | 0.036 |
 | 7 | Chandra OCR 2 | 5.3B | 92.17 | 0.065 | 95.05 | 87.99 | 0.067 |
@@ -565,16 +565,16 @@ Source of the public scores: [OmniDocBench v1.5](https://github.com/opendatalab/
 
 ### MDPBench
 
-2,720 pages in 17 languages, digital files and photos. atocr ran on the public pages only. Its formula score uses the OmniDocBench v1.6 method.
+2,720 pages in 17 languages, digital files and photos. AtOCR ran on the public pages only. Its formula score uses the OmniDocBench v1.6 method.
 
-**Public ranking: atocr is 4 of 45.**
+**Public ranking: AtOCR is 4 of 45.**
 
 | # | Model | Overall | Digital | Photo | Latin | Non-Latin | Korean | Private set |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|
 | 1 | PaddleOCR-VL-1.8 | 90.8 | 93.3 | 90.1 | 91.0 | 90.7 | 94.2 | 91.8 |
 | 2 | Wasabi-30B | 89.1 | 91.6 | 88.2 | 91.0 | 86.8 | 95.0 | 91.7 |
 | 3 | OvisOCR3 | 88.8 | 93.1 | 87.4 | 89.5 | 87.9 | 93.8 | 90.6 |
-| **4** | **atocr** | **88.4** | **91.8** | **87.3** | **88.6** | **88.1** | **94.4** | **–** |
+| **4** | **AtOCR** | **88.4** | **91.8** | **87.3** | **88.6** | **88.1** | **94.4** | **–** |
 | 5 | gemini-3-pro-preview | 86.4 | 90.4 | 85.1 | 88.4 | 84.1 | 85.5 | 89.8 |
 | 6 | U2-OCR | 86.0 | 91.6 | 84.1 | 88.0 | 83.7 | 89.7 | 87.5 |
 | 7 | Darwin-180B-RSI | 83.7 | 89.4 | 81.8 | 86.2 | 80.8 | 88.1 | 87.4 |
@@ -620,21 +620,21 @@ Source of the public scores: [OmniDocBench v1.5](https://github.com/opendatalab/
 Source of the public scores: [MDPBench](https://huggingface.co/spaces/Delores-Lin/MDPBench-leaderboard).
 
 <details>
-<summary>Same benchmark, only models we ran ourselves: atocr is 2 of 3</summary>
+<summary>Same benchmark, only models we ran ourselves: AtOCR is 2 of 3</summary>
 
 | # | Model | Size | Overall | Digital | Photo | Latin | Non-Latin | Korean |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|
 | 1 | OvisOCR3 | 0.85B | 88.9 | 92.8 | 87.6 | 89.3 | 88.4 | 95.5 |
-| **2** | **atocr** | **0.85B** | **88.4** | **91.8** | **87.3** | **88.6** | **88.1** | **94.4** |
+| **2** | **AtOCR** | **0.85B** | **88.4** | **91.8** | **87.3** | **88.6** | **88.1** | **94.4** |
 | 3 | OvisOCR2 | 0.85B | 70.4 | 83.4 | 66.1 | 80.3 | 59.1 | 76.4 |
 
 </details>
 
 ### olmOCR-Bench
 
-1,403 English PDF pages, about 7,000 pass/fail tests. atocr loses most on headers and footers and on old scans.
+1,403 English PDF pages, about 7,000 pass/fail tests. AtOCR loses most on headers and footers and on old scans.
 
-**Public ranking: atocr is 8 of 18.**
+**Public ranking: AtOCR is 8 of 18.**
 
 | # | Model | Size | Overall | arXiv math | Old scans math | Tables | Old scans | Headers/footers | Multi-column | Tiny text |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -645,7 +645,7 @@ Source of the public scores: [MDPBench](https://huggingface.co/spaces/Delores-Li
 | 5 | Infinity-Parser 7B | – | 82.5 | 84.4 | 83.8 | 85.0 | 47.9 | 88.7 | 84.2 | 86.4 |
 | 6 | olmOCR v0.4.0 | – | 82.4 | 83.0 | 82.3 | 84.9 | 47.7 | 96.1 | 83.7 | 81.9 |
 | 7 | PaddleOCR-VL | – | 80.0 | 85.7 | 71.0 | 84.1 | 37.8 | 97.0 | 79.9 | 85.7 |
-| **8** | **atocr** | **0.85B** | **79.4** | **85.5** | **75.3** | **85.3** | **38.6** | **77.8** | **82.8** | **91.0** |
+| **8** | **AtOCR** | **0.85B** | **79.4** | **85.5** | **75.3** | **85.3** | **38.6** | **77.8** | **82.8** | **91.0** |
 | 9 | olmOCR v0.2.0 | – | 78.5 | 78.8 | 77.5 | 71.9 | 45.4 | 94.2 | 78.6 | 81.4 |
 | 9 | olmOCR v0.3.0 | – | 78.5 | 78.6 | 79.9 | 72.9 | 43.9 | 95.1 | 77.3 | 81.2 |
 | 11 | Marker 1.10.1 | – | 76.1 | 83.8 | 66.8 | 72.9 | 33.5 | 86.6 | 80.0 | 85.7 |
@@ -660,7 +660,7 @@ Source of the public scores: [MDPBench](https://huggingface.co/spaces/Delores-Li
 Source of the public scores: [olmOCR-Bench](https://github.com/allenai/olmocr/tree/main/olmocr/bench).
 
 <details>
-<summary>Same benchmark, only models we ran ourselves: atocr is 11 of 14</summary>
+<summary>Same benchmark, only models we ran ourselves: AtOCR is 11 of 14</summary>
 
 | # | Model | Size | Overall | arXiv math | Old scans math | Tables | Old scans | Headers/footers | Multi-column | Tiny text |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -674,7 +674,7 @@ Source of the public scores: [olmOCR-Bench](https://github.com/allenai/olmocr/tr
 | 8 | Xiaomi-OCR-0 | 0.87B | 82.4 | 87.2 | 78.2 | 83.0 | 45.4 | 96.3 | 80.4 | 89.6 |
 | 9 | OvisOCR3 (structured mode, converted) | 0.85B | 82.3 | 89.1 | 73.8 | 87.5 | 39.7 | 93.0 | 84.3 | 91.6 |
 | 10 | olmOCR-2-7B | 8.3B | 81.9 | 84.5 | 79.0 | 82.3 | 47.0 | 95.9 | 83.9 | 83.3 |
-| **11** | **atocr** | **0.85B** | **79.4** | **85.5** | **75.3** | **85.3** | **38.6** | **77.8** | **82.8** | **91.0** |
+| **11** | **AtOCR** | **0.85B** | **79.4** | **85.5** | **75.3** | **85.3** | **38.6** | **77.8** | **82.8** | **91.0** |
 | 12 | Unlimited-OCR | 3.3B | 79.3 | 85.6 | 72.5 | 81.4 | 35.0 | 92.6 | 80.4 | 87.8 |
 | 13 | OvisOCR3 (default mode) | 0.85B | 72.6 | 89.4 | 73.4 | 88.3 | 34.8 | 18.4 | 85.2 | 92.3 |
 | 14 | OvisOCR2 | 0.85B | 72.5 | 88.8 | 78.4 | 87.2 | 34.0 | 18.4 | 82.6 | 92.3 |
@@ -685,11 +685,11 @@ Source of the public scores: [olmOCR-Bench](https://github.com/allenai/olmocr/tr
 
 Mean of document text, document parsing and table parsing. The public rows are general models from 2024 and 2025, so first place here says little. The Korean column is not part of the mean.
 
-**Public ranking: atocr is 1 of 10.**
+**Public ranking: AtOCR is 1 of 10.**
 
 | # | Model | Mean of 3 | Korean | Document text | Document parsing | Table parsing |
 |---:|---|---:|---:|---:|---:|---:|
-| **1** | **atocr** | **80.58** | **79.64** | **90.73** | **68.38** | **82.64** |
+| **1** | **AtOCR** | **80.58** | **79.64** | **90.73** | **68.38** | **82.64** |
 | 2 | InternVL3-78B | 76.87 | 60.03 | 87.70 | 69.44 | 73.46 |
 | 3 | Qwen2.5-VL-72B | 76.40 | 85.36 | 92.21 | 60.49 | 76.49 |
 | 4 | Gemini-1.5-Pro | 75.07 | 80.01 | 90.09 | 67.18 | 67.93 |
@@ -703,14 +703,14 @@ Mean of document text, document parsing and table parsing. The public rows are g
 Source of the public scores: [CC-OCR](https://arxiv.org/abs/2412.02210).
 
 <details>
-<summary>Same benchmark, only models we ran ourselves: atocr is 4 of 13</summary>
+<summary>Same benchmark, only models we ran ourselves: AtOCR is 4 of 13</summary>
 
 | # | Model | Size | Mean of 3 | Korean | Document text | Document parsing | Table parsing |
 |---:|---|---:|---:|---:|---:|---:|---:|
 | 1 | Claude Sonnet 5.5 (API) | – | 88.44 | 86.59 | 91.90 | 83.29 | 90.13 |
 | 2 | Claude Haiku 5.5 (API) | – | 86.80 | 85.69 | 90.80 | 80.19 | 89.40 |
 | 3 | OvisOCR3 | 0.85B | 81.62 | 80.27 | 90.40 | 68.21 | 86.24 |
-| **4** | **atocr** | **0.85B** | **80.58** | **79.64** | **90.73** | **68.38** | **82.64** |
+| **4** | **AtOCR** | **0.85B** | **80.58** | **79.64** | **90.73** | **68.38** | **82.64** |
 | 5 | Xiaomi-OCR-0 | 0.87B | 79.81 | 47.76 | 87.90 | 67.53 | 84.00 |
 | 6 | OvisOCR2 | 0.85B | 79.43 | 69.50 | 88.40 | 67.90 | 82.00 |
 | 7 | MinerU2.5-Pro | 1.2B | 76.51 | 61.86 | 82.80 | 68.56 | 78.18 |
@@ -727,7 +727,7 @@ Source of the public scores: [CC-OCR](https://arxiv.org/abs/2412.02210).
 
 100 receipt photos, CC-OCR F1. With 100 images, a gap of about one point is not a real difference.
 
-**Public ranking: atocr is 5 of 17.**
+**Public ranking: AtOCR is 5 of 17.**
 
 | # | Model | F1 |
 |---:|---|---:|
@@ -735,7 +735,7 @@ Source of the public scores: [CC-OCR](https://arxiv.org/abs/2412.02210).
 | 2 | Qwen2.5-VL-72B | 93.53 |
 | 3 | Claude-3.5-Sonnet | 92.32 |
 | 4 | Llama-4-maverick | 92.19 |
-| **5** | **atocr** | **91.94** |
+| **5** | **AtOCR** | **91.94** |
 | 6 | GoogleOCR-API | 90.60 |
 | 7 | KOSMOS-2.5 | 90.56 |
 | 8 | InternVL3-78B | 89.43 |
@@ -752,7 +752,7 @@ Source of the public scores: [CC-OCR](https://arxiv.org/abs/2412.02210).
 Source of the public scores: [CORD receipts](https://arxiv.org/abs/2412.02210).
 
 <details>
-<summary>Same benchmark, only models we ran ourselves: atocr is 5 of 13</summary>
+<summary>Same benchmark, only models we ran ourselves: AtOCR is 5 of 13</summary>
 
 | # | Model | Size | F1 |
 |---:|---|---:|---:|
@@ -760,7 +760,7 @@ Source of the public scores: [CORD receipts](https://arxiv.org/abs/2412.02210).
 | 2 | Xiaomi-OCR-0 | 0.87B | 94.74 |
 | 3 | Claude Haiku 5.5 (API) | – | 93.38 |
 | 4 | Claude Sonnet 5.5 (API) | – | 92.49 |
-| **5** | **atocr** | **0.85B** | **91.94** |
+| **5** | **AtOCR** | **0.85B** | **91.94** |
 | 6 | OvisOCR3 | 0.85B | 91.66 |
 | 7 | LightOnOCR-3 | 0.85B | 89.47 |
 | 8 | dots.mocr | 3.0B | 89.29 |
@@ -774,14 +774,14 @@ Source of the public scores: [CORD receipts](https://arxiv.org/abs/2412.02210).
 
 ### KDoc-OCRBench-V2 (Korean)
 
-849 pages of Korean public documents, 56,000 tests on text and table cells. atocr is scored after removing the parts it tags as page header or footer. The raw output scores 60.64.
+849 pages of Korean public documents, 56,000 tests on text and table cells. AtOCR is scored after removing the parts it tags as page header or footer. The raw output scores 60.64.
 
-**Public ranking: atocr is 2 of 6.**
+**Public ranking: AtOCR is 2 of 6.**
 
 | # | Model | Overall | Baseline | Headers/footers | Text | Tables |
 |---:|---|---:|---:|---:|---:|---:|
 | 1 | BizOnAI-OCR | 82.30 | 98.60 | 94.70 | 77.90 | 58.10 |
-| **2** | **atocr** | **77.93** | **95.17** | **83.33** | **83.69** | **49.52** |
+| **2** | **AtOCR** | **77.93** | **95.17** | **83.33** | **83.69** | **49.52** |
 | 3 | PaddleOCR-VL | 77.70 | 100.00 | 95.60 | 66.20 | 48.90 |
 | 4 | DeepSeek OCR | 76.70 | 99.90 | 95.80 | 64.50 | 46.60 |
 | 5 | olmOCR v0.2.0 | 76.30 | 99.90 | 95.20 | 65.00 | 44.90 |
@@ -790,7 +790,7 @@ Source of the public scores: [CORD receipts](https://arxiv.org/abs/2412.02210).
 Source of the public scores: [KDoc-OCRBench-V2](https://huggingface.co/datasets/ONTHEIT/KDoc-OCRBench-V2).
 
 <details>
-<summary>Same benchmark, only models we ran ourselves: atocr is 5 of 12</summary>
+<summary>Same benchmark, only models we ran ourselves: AtOCR is 5 of 12</summary>
 
 | # | Model | Size | Overall | Baseline | Headers/footers | Text | Tables |
 |---:|---|---:|---:|---:|---:|---:|---:|
@@ -798,7 +798,7 @@ Source of the public scores: [KDoc-OCRBench-V2](https://huggingface.co/datasets/
 | 2 | Chandra OCR 2 | 5.3B | 80.30 | 95.17 | 95.96 | 80.03 | 50.06 |
 | 3 | dots.mocr | 3.0B | 78.44 | 85.87 | 95.71 | 81.62 | 50.55 |
 | 4 | BizOnAI-OCR | 8.8B | 78.03 | 96.23 | 94.82 | 77.60 | 43.47 |
-| **5** | **atocr** | **0.85B** | **77.93** | **95.17** | **83.33** | **83.69** | **49.52** |
+| **5** | **AtOCR** | **0.85B** | **77.93** | **95.17** | **83.33** | **83.69** | **49.52** |
 | 6 | MinerU2.5-Pro | 1.2B | 75.99 | 90.69 | 96.46 | 73.16 | 43.63 |
 | 7 | olmOCR-2-7B | 8.3B | 74.35 | 95.29 | 94.95 | 68.36 | 38.82 |
 | 8 | LightOnOCR-3 | 0.85B | 72.40 | 94.58 | 92.17 | 60.70 | 42.16 |
@@ -811,9 +811,9 @@ Source of the public scores: [KDoc-OCRBench-V2](https://huggingface.co/datasets/
 
 ### KoOCR-Bench v1.2 (Korean)
 
-604 pages: gazettes, statistics, reports, exam papers. Scale 0 to 1. atocr prints no text boxes, so the box part (weight 0.08) is 0.
+604 pages: gazettes, statistics, reports, exam papers. Scale 0 to 1. AtOCR prints no text boxes, so the box part (weight 0.08) is 0.
 
-**Public ranking: atocr is 7 of 11.**
+**Public ranking: AtOCR is 7 of 11.**
 
 | # | Model | Total | Gazette tables | Statistics | KDI text | Tables | User documents | Boxes | Exam |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -823,7 +823,7 @@ Source of the public scores: [KDoc-OCRBench-V2](https://huggingface.co/datasets/
 | 4 | paddleocr-vl-1.6 | 0.748 | 0.882 | 0.740 | 0.864 | 0.623 | 0.480 | 0.858 | 0.722 |
 | 5 | unlimited-ocr (base) | 0.745 | 0.853 | 0.741 | 0.901 | 0.625 | 0.470 | 0.963 | 0.702 |
 | 6 | gemini-3.1-flash-lite | 0.736 | 0.891 | 0.756 | 0.897 | 0.585 | 0.528 | 0.852 | 0.448 |
-| **7** | **atocr** | **0.684** | **0.917** | **0.750** | **0.904** | **0.623** | **0.487** | **0.000** | **0.706** |
+| **7** | **AtOCR** | **0.684** | **0.917** | **0.750** | **0.904** | **0.623** | **0.487** | **0.000** | **0.706** |
 | 8 | clova-ocr | 0.660 | 0.834 | 0.721 | 0.905 | 0.643 | 0.359 | 1.000 | 0.154 |
 | 9 | deepseek-ocr | 0.612 | 0.657 | 0.651 | 0.827 | 0.553 | 0.472 | 0.466 | 0.582 |
 | 10 | gemini-3.5-flash-lite | 0.591 | 0.594 | 0.559 | 0.787 | 0.501 | 0.376 | 0.841 | 0.340 |
@@ -832,7 +832,7 @@ Source of the public scores: [KDoc-OCRBench-V2](https://huggingface.co/datasets/
 Source of the public scores: [KoOCR-Bench v1.2](https://huggingface.co/datasets/schift-io/KoOCR-Bench).
 
 <details>
-<summary>Same benchmark, only models we ran ourselves: atocr is 11 of 14</summary>
+<summary>Same benchmark, only models we ran ourselves: AtOCR is 11 of 14</summary>
 
 | # | Model | Size | Total | Gazette tables | Statistics | KDI text | Tables | User documents | Boxes | Exam |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -846,7 +846,7 @@ Source of the public scores: [KoOCR-Bench v1.2](https://huggingface.co/datasets/
 | 8 | BizOnAI-OCR | 8.8B | 0.739 | 0.903 | 0.704 | 0.901 | 0.554 | 0.508 | 0.885 | 0.696 |
 | 9 | Claude Haiku 5.5 (API) | – | 0.717 | 0.902 | 0.740 | 0.906 | 0.563 | 0.580 | 0.678 | 0.669 |
 | 10 | OvisOCR3 | 0.85B | 0.690 | 0.932 | 0.764 | 0.903 | 0.615 | 0.519 | 0.000 | 0.736 |
-| **11** | **atocr** | **0.85B** | **0.684** | **0.917** | **0.750** | **0.904** | **0.623** | **0.487** | **0.000** | **0.706** |
+| **11** | **AtOCR** | **0.85B** | **0.684** | **0.917** | **0.750** | **0.904** | **0.623** | **0.487** | **0.000** | **0.706** |
 | 12 | OvisOCR2 | 0.85B | 0.664 | 0.903 | 0.754 | 0.859 | 0.633 | 0.454 | 0.000 | 0.671 |
 | 13 | olmOCR-2-7B | 8.3B | 0.608 | 0.830 | 0.680 | 0.944 | 0.517 | 0.497 | 0.000 | 0.680 |
 | 14 | Xiaomi-OCR-0 | 0.87B | 0.536 | 0.744 | 0.680 | 0.666 | 0.543 | 0.309 | 0.000 | 0.537 |
@@ -855,9 +855,9 @@ Source of the public scores: [KoOCR-Bench v1.2](https://huggingface.co/datasets/
 
 ### KoOCR-Bench v2.0c (Korean)
 
-Korean documents, handwriting, filings, drug labels, patents. Scale 0 to 1. Official rows use 1,070 pages including private ones, atocr the 877 public pages. atocr is weak on handwriting.
+Korean documents, handwriting, filings, drug labels, patents. Scale 0 to 1. Official rows use 1,070 pages including private ones, AtOCR the 877 public pages. AtOCR is weak on handwriting.
 
-**Public ranking: atocr is 10 of 21.**
+**Public ranking: AtOCR is 10 of 21.**
 
 | # | Model | Total | Tables | Text | Handwriting | Reading order | Table shape | Table text |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|
@@ -870,7 +870,7 @@ Korean documents, handwriting, filings, drug labels, patents. Scale 0 to 1. Offi
 | 7 | PaddleOCR-VL-1.8 | 0.864 | 0.881 | 0.817 | 0.811 | 0.978 | 0.872 | 0.853 |
 | 8 | Schift OCR 1 beta | 0.862 | 0.862 | 0.869 | 0.823 | 0.928 | 0.873 | 0.842 |
 | 9 | chandra-ocr-2 | 0.860 | 0.886 | 0.804 | 0.816 | 0.933 | 0.870 | 0.850 |
-| **10** | **atocr** | **0.859** | **0.871** | **0.865** | **0.786** | **0.930** | **0.858** | **0.826** |
+| **10** | **AtOCR** | **0.859** | **0.871** | **0.865** | **0.786** | **0.930** | **0.858** | **0.826** |
 | 11 | NAVER CLOVA OCR (General + table extraction, API) | 0.853 | 0.874 | 0.736 | 0.943 | 0.800 | 0.884 | 0.875 |
 | 12 | Qwen3.8-27B-FP8 | 0.852 | 0.883 | 0.862 | 0.724 | 0.931 | 0.868 | 0.850 |
 | 13 | PaddleOCR-VL-1.6 | 0.851 | 0.879 | 0.814 | 0.755 | 0.976 | 0.872 | 0.864 |
@@ -886,12 +886,12 @@ Korean documents, handwriting, filings, drug labels, patents. Scale 0 to 1. Offi
 Source of the public scores: [KoOCR-Bench v2.0c](https://huggingface.co/datasets/schift-io/KoOCR-Bench-v2).
 
 <details>
-<summary>Same benchmark, only models we ran ourselves: atocr is 2 of 2</summary>
+<summary>Same benchmark, only models we ran ourselves: AtOCR is 2 of 2</summary>
 
 | # | Model | Size | Total | Tables | Text | Handwriting | Reading order | Table shape | Table text |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | 1 | OvisOCR3 | 0.85B | 0.871 | 0.889 | 0.870 | 0.795 | 0.929 | 0.872 | 0.849 |
-| **2** | **atocr** | **0.85B** | **0.859** | **0.871** | **0.865** | **0.786** | **0.930** | **0.858** | **0.826** |
+| **2** | **AtOCR** | **0.85B** | **0.859** | **0.871** | **0.865** | **0.786** | **0.930** | **0.858** | **0.826** |
 
 </details>
 
@@ -899,13 +899,13 @@ Source of the public scores: [KoOCR-Bench v2.0c](https://huggingface.co/datasets
 
 1,000 synthetic Korean images, ranked by edit distance. The public rows do not say which images or text rules they used: Nemotron OCR v2 reports 0.047 and scores 0.261 in our run.
 
-**Public ranking: atocr is 3 of 6.**
+**Public ranking: AtOCR is 3 of 6.**
 
 | # | Model | Edit distance ↓ | Character F1 | Pages with stray Hanja ↓ |
 |---:|---|---:|---:|---:|
 | 1 | Nemotron OCR v2 (multilingual) | 0.047 | – | – |
 | 2 | PaddleOCR (Korean model) | 0.133 | – | – |
-| **3** | **atocr** | **0.362** | **86.9** | **22** |
+| **3** | **AtOCR** | **0.362** | **86.9** | **22** |
 | 4 | OpenOCR (server) | 0.837 | – | – |
 | 5 | Nemotron OCR v1 | 0.923 | – | – |
 | 6 | PaddleOCR (base) | 0.943 | – | – |
@@ -913,7 +913,7 @@ Source of the public scores: [KoOCR-Bench v2.0c](https://huggingface.co/datasets
 Source of the public scores: [NVIDIA OCR-Synthetic](https://huggingface.co/nvidia/nemotron-ocr-v2).
 
 <details>
-<summary>Same benchmark, only models we ran ourselves: atocr is 6 of 13</summary>
+<summary>Same benchmark, only models we ran ourselves: AtOCR is 6 of 13</summary>
 
 | # | Model | Size | Edit distance ↓ | Character F1 | Pages with stray Hanja ↓ |
 |---:|---|---:|---:|---:|---:|
@@ -922,7 +922,7 @@ Source of the public scores: [NVIDIA OCR-Synthetic](https://huggingface.co/nvidi
 | 3 | Claude Haiku 5.5 (API) | – | 0.330 | 89.9 | 3 |
 | 4 | BizOnAI-OCR | 8.8B | 0.338 | 89.4 | 7 |
 | 5 | dots.mocr | 3.0B | 0.352 | 87.5 | 260 |
-| **6** | **atocr** | **0.85B** | **0.362** | **86.9** | **22** |
+| **6** | **AtOCR** | **0.85B** | **0.362** | **86.9** | **22** |
 | 7 | Chandra OCR 2 | 5.3B | 0.369 | 87.3 | 3 |
 | 8 | OvisOCR3 | 0.85B | 0.375 | 85.0 | 12 |
 | 9 | MinerU2.5-Pro | 1.2B | 0.381 | 83.2 | 212 |
@@ -935,9 +935,9 @@ Source of the public scores: [NVIDIA OCR-Synthetic](https://huggingface.co/nvidi
 
 ### KO-OCRAG (Korean)
 
-Text and picture descriptions of Korean documents, half of the score each. For reference only. atocr was scored on the 10 public pages, official rows also use private documents. atocr does not use the caption format this test expects, so that half is 0.
+Text and picture descriptions of Korean documents, half of the score each. For reference only. AtOCR was scored on the 10 public pages, official rows also use private documents. AtOCR does not use the caption format this test expects, so that half is 0.
 
-**Public ranking: atocr is 12 of 18.**
+**Public ranking: AtOCR is 12 of 18.**
 
 | # | Model | Overall | 1−WER | 1−CER | Caption SBERT | Caption ROUGE-1 |
 |---:|---|---:|---:|---:|---:|---:|
@@ -952,7 +952,7 @@ Text and picture descriptions of Korean documents, half of the score each. For r
 | 9 | Qwen2.5-VL-7B-Instruct | 30.63 | 54.53 | 59.74 | 6.20 | 2.05 |
 | 10 | Ovis2.5-2B | 28.19 | 48.56 | 57.08 | 5.80 | 1.33 |
 | 11 | Ovis2-16B | 26.69 | 32.80 | 49.13 | 19.48 | 5.36 |
-| **12** | **atocr** | **26.50** | **48.28** | **57.72** | **0.00** | **0.00** |
+| **12** | **AtOCR** | **26.50** | **48.28** | **57.72** | **0.00** | **0.00** |
 | 13 | Gukbap-Ovis2-16B | 26.35 | 29.90 | 47.36 | 24.59 | 3.55 |
 | 14 | Ovis2-34B | 22.75 | 15.90 | 34.28 | 34.28 | 6.52 |
 | 15 | VARCO-VISION-14B-HF | 14.66 | 20.21 | 34.59 | 3.13 | 0.71 |
@@ -963,7 +963,7 @@ Text and picture descriptions of Korean documents, half of the score each. For r
 Source of the public scores: [KO-OCRAG](https://github.com/Marker-Inc-Korea/KO-VLM-Benchmark).
 
 <details>
-<summary>Same benchmark, only models we ran ourselves: atocr is 8 of 11</summary>
+<summary>Same benchmark, only models we ran ourselves: AtOCR is 8 of 11</summary>
 
 | # | Model | Size | Overall | 1−WER | 1−CER | Caption SBERT | Caption ROUGE-1 |
 |---:|---|---:|---:|---:|---:|---:|---:|
@@ -974,7 +974,7 @@ Source of the public scores: [KO-OCRAG](https://github.com/Marker-Inc-Korea/KO-V
 | 5 | OvisOCR3 | 0.85B | 32.58 | 59.69 | 70.63 | 0.00 | 0.00 |
 | 6 | MinerU2.5-Pro | 1.2B | 30.60 | 54.10 | 68.28 | 0.00 | 0.00 |
 | 7 | Unlimited-OCR | 3.3B | 28.26 | 50.80 | 62.25 | 0.00 | 0.00 |
-| **8** | **atocr** | **0.85B** | **26.50** | **48.28** | **57.72** | **0.00** | **0.00** |
+| **8** | **AtOCR** | **0.85B** | **26.50** | **48.28** | **57.72** | **0.00** | **0.00** |
 | 9 | dots.mocr | 3.0B | 23.69 | 43.60 | 51.16 | 0.00 | 0.00 |
 | 10 | LightOnOCR-3 | 0.85B | 20.55 | 36.62 | 45.60 | 0.00 | 0.00 |
 | 11 | Xiaomi-OCR-0 | 0.87B | 16.40 | 17.75 | 47.85 | 0.00 | 0.00 |
@@ -983,9 +983,9 @@ Source of the public scores: [KO-OCRAG](https://github.com/Marker-Inc-Korea/KO-V
 
 ### InduOCRBench, OCR
 
-570 hard industrial documents: tables across pages, very wide tables, watermarks. atocr was scored on 569 documents, because the scorer timed out on one.
+570 hard industrial documents: tables across pages, very wide tables, watermarks. AtOCR was scored on 569 documents, because the scorer timed out on one.
 
-**Public ranking: atocr is 7 of 16.**
+**Public ranking: AtOCR is 7 of 16.**
 
 | # | Model | Size | Overall | Text | Formula CDM | Table TEDS | Reading order |
 |---:|---|---:|---:|---:|---:|---:|---:|
@@ -995,7 +995,7 @@ Source of the public scores: [KO-OCRAG](https://github.com/Marker-Inc-Korea/KO-V
 | 4 | Gemini-2.5 Pro | – | 74.53 | 83.10 | 77.20 | 63.29 | 81.10 |
 | 5 | MinerU2.5-Pro | 1.2B | 74.47 | 81.63 | 75.80 | 65.99 | 79.10 |
 | 6 | FireRed-OCR | 2B | 74.09 | 87.90 | 72.40 | 61.98 | 85.80 |
-| **7** | **atocr** | **0.85B** | **73.73** | **84.19** | **72.78** | **64.23** | **85.69** |
+| **7** | **AtOCR** | **0.85B** | **73.73** | **84.19** | **72.78** | **64.23** | **85.69** |
 | 8 | MinerU2.5 | 1.2B | 72.50 | 81.80 | 75.40 | 60.31 | 84.40 |
 | 9 | Qwen3-VL-235B | 235B | 70.91 | 83.30 | 74.80 | 54.63 | 82.10 |
 | 10 | GLM-OCR | 0.9B | 68.64 | 63.18 | 72.10 | 70.64 | 77.20 |
@@ -1009,25 +1009,25 @@ Source of the public scores: [KO-OCRAG](https://github.com/Marker-Inc-Korea/KO-V
 Source of the public scores: [InduOCRBench](https://huggingface.co/datasets/qihoo360/InduOCRBench).
 
 <details>
-<summary>Same benchmark, only models we ran ourselves: atocr is 2 of 2</summary>
+<summary>Same benchmark, only models we ran ourselves: AtOCR is 2 of 2</summary>
 
 | # | Model | Size | Overall | Text | Formula CDM | Table TEDS | Reading order |
 |---:|---|---:|---:|---:|---:|---:|---:|
 | 1 | OvisOCR3 | 0.85B | 74.16 | 81.53 | 71.85 | 69.11 | 86.52 |
-| **2** | **atocr** | **0.85B** | **73.73** | **84.19** | **72.78** | **64.23** | **85.69** |
+| **2** | **AtOCR** | **0.85B** | **73.73** | **84.19** | **72.78** | **64.23** | **85.69** |
 
 </details>
 
 ### OHR-Bench, retrieval (RAG)
 
-8,498 questions. How much of the evidence is in the top 2 search results. atocr tables were converted to a search-friendly form and the official rows were not, which favours atocr.
+8,498 questions. How much of the evidence is in the top 2 search results. AtOCR tables were converted to a search-friendly form and the official rows were not, which favours AtOCR.
 
-**Public ranking: atocr is 1 of 11.**
+**Public ranking: AtOCR is 1 of 11.**
 
 | # | Model | Overall | Text | Tables | Formulas | Charts | Reading order |
 |---:|---|---:|---:|---:|---:|---:|---:|
 |  | Perfect text (ceiling) | 70.4 | 81.6 | 69.8 | 75.2 | 70.3 | 9.8 |
-| **1** | **atocr** | **62.3** | **75.1** | **65.0** | **58.3** | **55.0** | **6.5** |
+| **1** | **AtOCR** | **62.3** | **75.1** | **65.0** | **58.3** | **55.0** | **6.5** |
 | 2 | Azure | 60.6 | 78.0 | 59.4 | 55.2 | 45.2 | 5.8 |
 | 3 | Qwen2.5-VL-72B | 59.6 | 75.1 | 60.0 | 60.0 | 38.2 | 5.3 |
 | 4 | Nanonets-OCR-s | 58.3 | 71.8 | 59.8 | 57.4 | 43.7 | 4.4 |
@@ -1042,7 +1042,7 @@ Source of the public scores: [InduOCRBench](https://huggingface.co/datasets/qiho
 Source of the public scores: [OHR-Bench](https://github.com/opendatalab/OHR-Bench).
 
 <details>
-<summary>Same benchmark, only models we ran ourselves: atocr is 4 of 8</summary>
+<summary>Same benchmark, only models we ran ourselves: AtOCR is 4 of 8</summary>
 
 | # | Model | Size | Overall | Text | Tables | Formulas | Charts | Reading order |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|
@@ -1050,7 +1050,7 @@ Source of the public scores: [OHR-Bench](https://github.com/opendatalab/OHR-Benc
 | 1 | Chandra OCR 2 | 5.3B | 62.7 | 74.5 | 64.9 | 59.3 | 61.3 | 5.3 |
 | 2 | Claude Haiku 5.5 (API) | – | 62.6 | 75.0 | 65.5 | 58.3 | 56.6 | 5.8 |
 | 3 | Claude Sonnet 5.5 (API) | – | 62.5 | 75.6 | 64.8 | 58.2 | 55.3 | 5.4 |
-| **4** | **atocr** | **0.85B** | **62.3** | **75.1** | **65.0** | **58.3** | **55.0** | **6.5** |
+| **4** | **AtOCR** | **0.85B** | **62.3** | **75.1** | **65.0** | **58.3** | **55.0** | **6.5** |
 | 5 | BizOnAI-OCR | 8.8B | 61.4 | 74.3 | 64.1 | 59.0 | 50.5 | 5.4 |
 | 6 | OvisOCR3 | 0.85B | 59.9 | 75.1 | 65.9 | 59.9 | 22.3 | 6.6 |
 | 7 | dots.mocr | 3.0B | 59.6 | 75.4 | 65.8 | 59.0 | 19.7 | 6.5 |
@@ -1062,12 +1062,12 @@ Source of the public scores: [OHR-Bench](https://github.com/opendatalab/OHR-Benc
 
 Score of the final answer after search and generation. Same table conversion as above. The perfect-text ceiling is 36.0 in the official table and 37.4 in our setup, so 1.4 points can come from the setup.
 
-**Public ranking: atocr is 1 of 11.**
+**Public ranking: AtOCR is 1 of 11.**
 
 | # | Model | End to end | Generation only | Text | Tables | Formulas | Charts | End to end, Llama 3.1 | Generation, Llama 3.1 |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
 |  | Perfect text (ceiling), official | 36.0 | 43.8 | 44.9 | 34.6 | 28.0 | 32.9 | – | – |
-| **1** | **atocr** | **35.9** | **42.7** | **44.5** | **33.1** | **26.4** | **24.8** | **36.2** | **42.4** |
+| **1** | **AtOCR** | **35.9** | **42.7** | **44.5** | **33.1** | **26.4** | **24.8** | **36.2** | **42.4** |
 | 2 | Qwen2.5-VL-72B | 31.1 | 37.5 | 40.6 | 31.1 | 26.1 | 19.0 | – | – |
 | 3 | MinerU-0.9.3 | 29.9 | 36.6 | 41.4 | 28.5 | 23.0 | 9.3 | – | – |
 | 4 | InternVL2.5-78B | 29.6 | 35.8 | 38.2 | 31.0 | 23.3 | 22.9 | – | – |
@@ -1082,12 +1082,12 @@ Score of the final answer after search and generation. Same table conversion as 
 Source of the public scores: [OHR-Bench](https://github.com/opendatalab/OHR-Bench).
 
 <details>
-<summary>Same benchmark, only models we ran ourselves: atocr is 1 of 2</summary>
+<summary>Same benchmark, only models we ran ourselves: AtOCR is 1 of 2</summary>
 
 | # | Model | Size | End to end | Generation only | Text | Tables | Formulas | Charts | End to end, Llama 3.1 | Generation, Llama 3.1 |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 |  | Perfect text (ceiling), our setup | – | 37.4 | 45.0 | 46.0 | 32.8 | 26.5 | 31.0 | 38.1 | 45.2 |
-| **1** | **atocr** | **0.85B** | **35.9** | **42.7** | **44.5** | **33.1** | **26.4** | **24.8** | **36.2** | **42.4** |
+| **1** | **AtOCR** | **0.85B** | **35.9** | **42.7** | **44.5** | **33.1** | **26.4** | **24.8** | **36.2** | **42.4** |
 | 2 | OvisOCR3 | 0.85B | 34.3 | 40.4 | 43.9 | 34.0 | 26.4 | 9.1 | 34.6 | 40.2 |
 
 </details>
@@ -1096,14 +1096,14 @@ Source of the public scores: [OHR-Bench](https://github.com/opendatalab/OHR-Benc
 
 303 questions on Korean documents. Share with the answer in the top 2 results. Our own test, so there is no public ranking.
 
-**Our own runs: atocr is 3 of 15.**
+**Our own runs: AtOCR is 3 of 15.**
 
 | # | Model | Size | Answer found | Evidence match | Page found |
 |---:|---|---:|---:|---:|---:|
 |  | Perfect text (ceiling) | – | 91.80 | 96.20 | – |
 | 1 | Claude Sonnet 5.5 (API) | – | 90.10 | 95.71 | 97.36 |
 | 2 | Claude Haiku 5.5 (API) | – | 88.12 | 95.10 | 96.70 |
-| **3** | **atocr** | **0.85B** | **86.14** | **95.13** | **96.37** |
+| **3** | **AtOCR** | **0.85B** | **86.14** | **95.13** | **96.37** |
 | 4 | BizOnAI-OCR | 8.8B | 84.16 | 94.80 | 96.37 |
 | 5 | OvisOCR3 | 0.85B | 83.83 | 94.62 | 96.04 |
 | 6 | dots.mocr | 3.0B | 83.50 | 94.40 | 96.37 |
@@ -1123,12 +1123,12 @@ All rows are our own runs.
 
 Correct answers on Korean finance, public, medical, legal and commerce documents. The public ranking compares RAG products, not OCR models. The gap to OvisOCR3 (−0.17) is inside the error range.
 
-**Our own runs: atocr is 2 of 3.**
+**Our own runs: AtOCR is 2 of 3.**
 
 | # | Model | Size | Correct | Paragraphs | Tables | Text | Images |
 |---:|---|---:|---:|---:|---:|---:|---:|
 | 1 | OvisOCR3 | 0.85B | 82.75 | 91.20 | 78.00 | 82.80 | 64.90 |
-| **2** | **atocr** | **0.85B** | **82.58** | **88.00** | **83.50** | **78.90** | **70.60** |
+| **2** | **AtOCR** | **0.85B** | **82.58** | **88.00** | **83.50** | **78.90** | **70.60** |
 | 3 | PDF text layer | – | 75.42 | 86.50 | 74.00 | 78.30 | 45.60 |
 
 All rows are our own runs.
@@ -1137,12 +1137,12 @@ All rows are our own runs.
 
 Correct answers on the industrial documents above. No public ranking per OCR model. The gap to OvisOCR3 (−2.0) is outside the error range.
 
-**Our own runs: atocr is 2 of 2.**
+**Our own runs: AtOCR is 2 of 2.**
 
 | # | Model | Size | Correct | Cross-page tables | Wide tables | Long | Styled text | Multi-column | Handwriting | Watermark |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 |  | Perfect text (ceiling) | – | 86.4 | 79.1 | 91.7 | 86.3 | 80.0 | 77.1 | 98.1 | 92.2 |
 | 1 | OvisOCR3 | 0.85B | 71.5 | 58.7 | 38.3 | 30.3 | 54.0 | 67.9 | 94.6 | 93.7 |
-| **2** | **atocr** | **0.85B** | **69.5** | **58.7** | **36.5** | **28.9** | **47.6** | **61.8** | **94.0** | **89.1** |
+| **2** | **AtOCR** | **0.85B** | **69.5** | **58.7** | **36.5** | **28.9** | **47.6** | **61.8** | **94.0** | **89.1** |
 
 All rows are our own runs.

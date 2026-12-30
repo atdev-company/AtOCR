@@ -1,4 +1,4 @@
-"""Fine-tune atocr on your own pages, on one GPU.
+"""Fine-tune AtOCR on your own pages, on one GPU.
 
     python -m atocr.finetune --model <model_dir> --data my_pages.jsonl --out runs/my_domain
 
@@ -74,7 +74,7 @@ def save(model, source, out):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Fine-tune atocr on your own pages.")
+    ap = argparse.ArgumentParser(description="Fine-tune AtOCR on your own pages.")
     ap.add_argument("--model", required=True, help="folder with the weights to start from")
     ap.add_argument("--data", required=True, nargs="+", help="one or more .jsonl files")
     ap.add_argument("--out", required=True)

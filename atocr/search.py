@@ -1,4 +1,4 @@
-"""Make atocr Markdown ready for a search index.
+"""Make AtOCR Markdown ready for a search index.
 
     python -m atocr.search output/ search/
 
@@ -81,7 +81,7 @@ def for_search(md):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Make atocr Markdown ready for a search index.")
+    ap = argparse.ArgumentParser(description="Make AtOCR Markdown ready for a search index.")
     ap.add_argument("input"), ap.add_argument("output")
     a = ap.parse_args()
     files = sorted(Path(a.input).rglob("*.md"))
