@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "atocr"
+version = "0.1.0"
+description = "Document image to Markdown with one small model and one prompt"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["pillow", "pypdfium2"]
+
+[project.optional-dependencies]
+vllm = ["vllm==0.27.1"]
+train = ["torch", "transformers>=5.19", "accelerate", "peft>=0.21"]
+
+[project.scripts]
+atocr = "atocr.infer:main"
+
+[tool.setuptools]
+packages = ["atocr"]
+
+[tool.setuptools.package-data]
+atocr = ["prompt.txt"]
