@@ -395,7 +395,7 @@ vLLM can be tuned further. With an earlier checkpoint of the same architecture w
 
 So expect about 2.6 times against a carefully tuned vLLM and 3.6 times against a default one. INT8 has not been calibrated for the current weights yet.
 
-Limits of the engine: A100 80 GB only, this model only, one image and one text per request, about 47 GB of GPU memory, no access control. The attention cache is stored in 8 bits. The repository will be linked here once it is public.
+Limits of the engine: A100 80 GB only, this model only, one image and one text per request, about 47 GB of GPU memory, no access control. The attention cache is stored in 8 bits. Repository: [AtOCRServe](https://github.com/atdev-company/AtOCRServe).
 
 ## 8. Limits
 

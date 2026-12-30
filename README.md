@@ -20,7 +20,7 @@ One small model. One prompt. Any document image to clean Markdown.</p>
 
 ![Mean score over ten OCR and RAG benchmarks against model size. AtOCR has 0.85B parameters and scores 78.6, marked by a solid blue line. The best open model tested, Chandra OCR 2, has 5.3B parameters and scores 79.4.](docs/assets/hero.png)
 
-<sub>All numbers are from our own runs except the public OHR-Bench ranking. The nested-table test is our own and mostly synthetic, and our engine is not public yet. [How the mean is built](docs/TECHNICAL_REPORT.md#51-ten-benchmark-mean).</sub>
+<sub>All numbers are from our own runs except the public OHR-Bench ranking. The nested-table test is our own and mostly synthetic. Our engine is public: [AtOCRServe](https://github.com/atdev-company/AtOCRServe). [How the mean is built](docs/TECHNICAL_REPORT.md#51-ten-benchmark-mean).</sub>
 
 ## Why we built it
 
@@ -736,7 +736,7 @@ The model runs on plain vLLM, where it is as fast as other models of its size. F
 
 olmOCR-Bench stays the same: 79.35 on our engine, 79.28 on vLLM. vLLM ran with one process and mostly default settings. Against a vLLM tuned over 15 setups, an earlier checkpoint was 2.6 times as fast, and 2.9 times with INT8. Costs assume $1.50 per GPU hour and a fully busy GPU. The engine speaks the OpenAI chat format and today supports only this model on the A100. [All conditions](docs/TECHNICAL_REPORT.md#7-speed-and-serving).
 
-**Repository: coming soon.** The link will be added here.
+**Repository: [github.com/atdev-company/AtOCRServe](https://github.com/atdev-company/AtOCRServe)** (Apache-2.0). It runs these weights as they are.
 
 ## Where it is weak
 
