@@ -15,7 +15,7 @@ Small model, all-round player: 17 languages, any document image, one prompt, cle
 <tr>
 <td width="25%" valign="top"><b>5. Strong across the board</b><br><br><b>78.6</b> on average over ten benchmarks, one point behind the best open model we ran, which is 6 times larger</td>
 <td width="25%" valign="top"><b>6. Light, fast, cheap</b><br><br>0.85B, 1.7 GB, one GPU. <b>18 pages per second</b> on <a href="https://github.com/atdev-company/AtOCRServe">our engine</a>, about $0.02 per 1,000 pages</td>
-<td width="25%" valign="top"><b>7. Comes with its training kit</b><br><br><b>SFT, DPO, GRPO, distillation</b> and evaluation included. One run of <b>under 2 hours</b> raised Korean tables by 9.9 points</td>
+<td width="25%" valign="top"><b>7. Comes with its <a href="docs/FINE_TUNING.md">training kit</a></b><br><br><b>SFT, DPO, GRPO, distillation</b> and evaluation included. One run of <b>under 2 hours</b> raised Korean tables by 9.9 points. <a href="docs/FINE_TUNING.md">Read the manual</a></td>
 <td width="25%" valign="top"><b>8. Free for business</b><br><br><b>Apache 2.0</b> for the code, the weights and the serving engine</td>
 </tr>
 </table>
@@ -723,26 +723,34 @@ Not only the weights are open. The repository has the tools to change the model,
 | Keep the gain, lose the side effects | Weight averaging | `atocr.blend` |
 | Check data, measure results | Data check, scores with confidence intervals | `atocr.check`, `atocr.evaluate` |
 
+The kit is a compact version of our own training code. Teacher models and training data are not included.
+
+## Fine-tuning manual
+
+The short version. **[Read the full manual](docs/FINE_TUNING.md)** for every method, setting and rule.
+
+1. **Collect** pages of your own kind, one per line in `train.jsonl`: `{"image": "page.png", "md": "# Title ..."}`
+2. **Set aside** a test set in `test.jsonl`, checked by hand.
+3. **Check, measure, train, measure again:**
+
 ```bash
 pip install -e ".[vllm,train]"
-# train.jsonl, one page per line:  {"image": "page.png", "md": "# Title ..."}
 python -m atocr.check train.jsonl --test test.jsonl
 python -m atocr.evaluate --model atocr-model --data test.jsonl --out before.json
 python -m atocr.finetune --model atocr-model --data train.jsonl --out runs/my_domain
 python -m atocr.evaluate --model runs/my_domain --data test.jsonl --out after.json --compare before.json
 ```
 
-**The rules in short**
+4. **Keep the new model** only if the gain is clear (interval above zero) and it does not loop more often. The result is a complete model folder, ready to use.
 
-- **Label everything that is printed,** in the [output format](#output-format) of AtOCR. What labels leave out, the model learns to leave out.
-- **Mix in ordinary pages,** about a third of the data, so that the model does not forget the rest.
-- **Start with one to a few thousand pages.** 300 pages gave no measurable gain in our trial.
-- **Split training and test by document,** not by page, and never train on test pages.
-- **Test on 100 pages or more,** checked by hand, and keep a model only if the interval is above zero and it does not loop more often.
+| Rule | In short |
+|---|---|
+| [Training labels](docs/FINE_TUNING.md#3-training-data-rules) | Label everything that is printed, in the [output format](#output-format) of AtOCR |
+| [Mix](docs/FINE_TUNING.md#3-training-data-rules) | About a third ordinary pages, so that the model does not forget the rest |
+| [Amount](docs/FINE_TUNING.md#3-training-data-rules) | Start with one to a few thousand pages. 300 gave no measurable gain in our trial |
+| [Test data](docs/FINE_TUNING.md#4-test-data-rules) | 100 pages or more, split by document, never used for training |
 
-**[Fine-tuning manual](docs/FINE_TUNING.md):** every method step by step, data and test rules, settings, and what to do when something goes wrong.
-
-The result is a complete model folder that you can use right away. The kit is a compact version of our own training code. Teacher models and training data are not included.
+**More in the manual:** [which method to use](docs/FINE_TUNING.md#1-which-method-do-you-need) · [SFT](docs/FINE_TUNING.md#5-supervised-fine-tuning-sft) · [evaluation](docs/FINE_TUNING.md#6-evaluation) · [DPO](docs/FINE_TUNING.md#8-preference-training-dpo) · [GRPO](docs/FINE_TUNING.md#9-reinforcement-learning-grpo) · [distillation](docs/FINE_TUNING.md#10-distillation) · [problems and fixes](docs/FINE_TUNING.md#11-when-something-goes-wrong) · [memory and time](docs/FINE_TUNING.md#12-memory-and-time)
 
 ## Quick start
 
