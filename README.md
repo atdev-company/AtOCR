@@ -723,7 +723,7 @@ The result is a complete model folder that you can use right away. This script i
 
 ## Quick start
 
-Tested with Python 3.12 and vLLM 0.27.1 on an NVIDIA GPU. The weights are on [Hugging Face](https://huggingface.co/atdev-company/AtOCR).
+Tested from an empty environment with Python 3.12, vLLM 0.27.1 and Transformers 5.19.0 on an NVIDIA GPU. The install pins both versions, because newer Transformers releases can stop this vLLM version from starting. The weights are on [Hugging Face](https://huggingface.co/atdev-company/AtOCR).
 
 ```bash
 git clone https://github.com/atdev-company/AtOCR && cd AtOCR
@@ -732,7 +732,7 @@ hf download atdev-company/AtOCR --local-dir atocr-model
 atocr my_documents/ output/ --model atocr-model
 ```
 
-Images and PDFs both work. You get one `.md` file per page.
+Images and PDFs both work. You get one `.md` file per page. The model reserves 80% of the GPU memory. On a shared GPU, lower that with `--gpu-memory 0.5`, or `Parser("atocr-model", gpu_memory=0.5)` in Python.
 
 ```python
 from PIL import Image
