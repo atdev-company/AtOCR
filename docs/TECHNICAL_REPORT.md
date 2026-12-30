@@ -9,7 +9,7 @@
 - Over ten OCR and RAG benchmarks it averages 78.6. OvisOCR3 averages 78.6 with its better mode chosen per benchmark, and the best open model we ran, with 5.3B parameters, 79.4.
 - **It is strongest in RAG:** first of five open models on the mean of two RAG tests, and first of 11 in both public OHR-Bench tables.
 - One adaptation run of under two hours on one GPU raised Korean tables by 9.9 points on held-out pages.
-- With our own serving engine the model runs 3.6 times as fast as on vLLM on the same A100.
+- With our own serving engine, [AtOCRServe](https://github.com/atdev-company/AtOCRServe), the model runs 3.6 times as fast as on vLLM on the same A100.
 - It is not the best at everything. Handwriting, old scans and small text in pictures are weak, and it is 2.8 points below OvisOCR3 on OmniDocBench v1.6.
 
 ## 1. Goal
@@ -318,6 +318,21 @@ What to know when reading it:
 - KO-OCRAG is not in the list. In spite of its name it scores transcription and captions, not search or answers. AtOCR is 12th of 18 there.
 - InduOCRBench RAG is the one test where AtOCR is clearly behind OvisOCR3, by 2.0 points.
 
+### 5.5 Languages
+
+Tested in 17 languages, with the same prompt and no language setting. Scores are from MDPBench, a public benchmark of digital and photographed pages, where AtOCR is 4th of 45 with 88.4 overall (91.8 on digital pages, 87.3 on photos).
+
+| Language | Score | Language | Score | Language | Score |
+|---|---:|---|---:|---|---:|
+| **Korean** | **94.4** | Arabic | 93.7 | Italian | 93.5 |
+| Chinese (simplified) | 91.3 | Portuguese | 91.3 | Dutch | 91.2 |
+| Indonesian | 91.1 | German | 90.5 | English | 88.9 |
+| Hindi | 88.6 | Vietnamese | 88.2 | Russian | 87.2 |
+| Thai | 87.2 | Spanish | 82.4 | Chinese (traditional) | 82.1 |
+| French | 80.4 | Japanese | 80.1 | | |
+
+Scores compare models on the same pages. They do not rank languages against each other, because every language has its own pages. Other languages may work but were not tested. Charts, nested tables and picture descriptions were tested in Korean, English and Chinese only.
+
 ## 6. Adapting it to a domain
 
 We tested adaptation with real Korean, Chinese and English documents.
@@ -393,9 +408,11 @@ vLLM can be tuned further. With an earlier checkpoint of the same architecture w
 | Our engine, original weights | 79.5 | 2.56× | 78.74 |
 | Our engine, INT8 | 70.7 | **2.87×** | 78.69 |
 
-So expect about 2.6 times against a carefully tuned vLLM and 3.6 times against a default one. INT8 has not been calibrated for the current weights yet.
+So expect about 2.6 times against a carefully tuned vLLM and 3.6 times against a default one. The INT8 build belongs to the earlier checkpoint and is not in the public repository.
 
-Limits of the engine: A100 80 GB only, this model only, one image and one text per request, about 47 GB of GPU memory, no access control. The attention cache is stored in 8 bits. Repository: [AtOCRServe](https://github.com/atdev-company/AtOCRServe).
+For high-resolution scans the engine has a fast mode that cuts margins, shrinks oversized text and rereads pages that loop. On 512 requests at 300 dpi the INT8 build went from 124.1 to 53.1 s, another 2.3 times. With the current weights fast mode has not been timed on the full set yet.
+
+Limits of the engine: A100 80 GB only, this model only, one image and one text per request, about 47 GB of GPU memory, no access control. The attention cache is stored in 8 bits. The code is public: [AtOCRServe](https://github.com/atdev-company/AtOCRServe).
 
 ## 8. Limits
 

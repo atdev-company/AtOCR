@@ -3,7 +3,7 @@
 <p align="center"><b>OCR for real products, built for RAG</b><br>
 One small model. One prompt. Any document image to clean Markdown.</p>
 
-<p align="center"><a href="docs/TECHNICAL_REPORT.md">Technical report</a> · <a href="#built-for-rag">RAG</a> · <a href="#benchmarks">Benchmarks</a> · <a href="#quick-start">Quick start</a> · <a href="#fine-tune-it-for-your-domain">Fine-tuning</a> · <a href="#faster-serving">Serving engine</a> · <a href="https://huggingface.co/atdev-company/AtOCR">Weights on Hugging Face</a></p>
+<p align="center"><a href="docs/TECHNICAL_REPORT.md">Technical report</a> · <a href="#built-for-rag">RAG</a> · <a href="#benchmarks">Benchmarks</a> · <a href="#languages">17 languages</a> · <a href="#quick-start">Quick start</a> · <a href="#fine-tune-it-for-your-domain">Fine-tuning</a> · <a href="https://github.com/atdev-company/AtOCRServe">Serving engine</a> · <a href="https://huggingface.co/atdev-company/AtOCR">Weights on Hugging Face</a></p>
 
 <table>
 <tr>
@@ -13,14 +13,14 @@ One small model. One prompt. Any document image to clean Markdown.</p>
 </tr>
 <tr>
 <td width="33%" valign="top"><b>4. Strong across the board</b><br><br><b>78.6</b> on average over ten benchmarks, one point behind the best open model we ran, which is 6 times larger</td>
-<td width="33%" valign="top"><b>5. Light, fast, cheap</b><br><br>0.85B, 1.7 GB, one GPU. <b>18 pages per second</b> on our engine, about $0.02 per 1,000 pages</td>
+<td width="33%" valign="top"><b>5. Light, fast, cheap</b><br><br>0.85B, 1.7 GB, one GPU. <b>18 pages per second</b> on <a href="https://github.com/atdev-company/AtOCRServe">our engine</a>, about $0.02 per 1,000 pages</td>
 <td width="33%" valign="top"><b>6. Easy to make your own</b><br><br>One fine-tuning run of <b>under 2 hours</b> on one GPU raised Korean tables by 9.9 points</td>
 </tr>
 </table>
 
 ![Mean score over ten OCR and RAG benchmarks against model size. AtOCR has 0.85B parameters and scores 78.6, marked by a solid blue line. The best open model tested, Chandra OCR 2, has 5.3B parameters and scores 79.4.](docs/assets/hero.png)
 
-<sub>All numbers are from our own runs except the public OHR-Bench ranking. The nested-table test is our own and mostly synthetic. Our engine is public: [AtOCRServe](https://github.com/atdev-company/AtOCRServe). [How the mean is built](docs/TECHNICAL_REPORT.md#51-ten-benchmark-mean).</sub>
+<sub>All numbers are from our own runs except the public OHR-Bench ranking. The nested-table test is our own and mostly synthetic. Our engine is [AtOCRServe](https://github.com/atdev-company/AtOCRServe). [How the mean is built](docs/TECHNICAL_REPORT.md#51-ten-benchmark-mean).</sub>
 
 ## Why we built it
 
@@ -99,6 +99,21 @@ OvisOCR3 also does things AtOCR does not: field extraction, word boxes, translat
 ![Scores by content type for AtOCR and eleven other models on the same 790 pages. AtOCR scores 91 on text, 94 on tables, 99 on nested tables, 95 on checkboxes, 89 on charts and 48 on photo captions.](docs/assets/content.png)
 
 This is our own test in our own output format, so AtOCR has a home advantage. Each other model got the best of the setups we tried, with one prompt for the whole page. OvisOCR3's separate chart prompt was not used, and that is why its chart column is empty. On the 213 real pages alone the picture is closer: Chandra OCR 2 leads on charts (65 against our 47), and several models read text and tables slightly better. [Real and synthetic pages, side by side](docs/TECHNICAL_REPORT.md#52-content-types).
+
+## Languages
+
+Tested in 17 languages, with the same prompt and no language setting. Scores are from MDPBench, a public benchmark of digital and photographed pages, where AtOCR is 4th of 45 with 88.4 overall (91.8 on digital pages, 87.3 on photos).
+
+| Language | Score | Language | Score | Language | Score |
+|---|---:|---|---:|---|---:|
+| **Korean** | **94.4** | Arabic | 93.7 | Italian | 93.5 |
+| Chinese (simplified) | 91.3 | Portuguese | 91.3 | Dutch | 91.2 |
+| Indonesian | 91.1 | German | 90.5 | English | 88.9 |
+| Hindi | 88.6 | Vietnamese | 88.2 | Russian | 87.2 |
+| Thai | 87.2 | Spanish | 82.4 | Chinese (traditional) | 82.1 |
+| French | 80.4 | Japanese | 80.1 | | |
+
+Scores compare models on the same pages. They do not rank languages against each other, because every language has its own pages. Other languages may work but were not tested. Charts, nested tables and picture descriptions were tested in Korean, English and Chinese only.
 
 ## Built for RAG
 
@@ -722,7 +737,14 @@ python -m atocr.search output/ search/
 
 ## Faster serving
 
-The model runs on plain vLLM, where it is as fast as other models of its size. For more speed we wrote our own serving engine, with GPU kernels, scheduler and HTTP server built for this one model on the A100. Same weights, 3.6 times the speed, and so a much lower cost per page.
+The model runs on plain vLLM, where it is as fast as other models of its size. For more speed, use our own engine.
+
+**[AtOCRServe](https://github.com/atdev-company/AtOCRServe)** (Apache-2.0) is our serving engine: GPU kernels, scheduler and HTTP server written from scratch for this one model on the A100. It runs the same weights as they are, with no conversion.
+
+| Against | Speedup | olmOCR-Bench, engine and vLLM |
+|---|---:|---:|
+| vLLM 0.31, default setup | **3.6 times** | 79.35 and 79.28 |
+| vLLM 0.31, fastest of 15 setups (earlier checkpoint) | **2.6 times** | 78.74 and 78.62 |
 
 ![Pages per second on one A100. AtOCR reads 18.2 pages per second on our engine and 5.0 on vLLM. Other small models on vLLM read about 5.](docs/assets/serving.png)
 
@@ -734,9 +756,20 @@ The model runs on plain vLLM, where it is as fast as other models of its size. F
 | AtOCR, vLLM | 0.85B | 5.0 | 281 | $0.083 |
 | LightOnOCR-3 | 0.85B | 4.5 | 310 | $0.092 |
 
-olmOCR-Bench stays the same: 79.35 on our engine, 79.28 on vLLM. vLLM ran with one process and mostly default settings. Against a vLLM tuned over 15 setups, an earlier checkpoint was 2.6 times as fast, and 2.9 times with INT8. Costs assume $1.50 per GPU hour and a fully busy GPU. The engine speaks the OpenAI chat format and today supports only this model on the A100. [All conditions](docs/TECHNICAL_REPORT.md#7-speed-and-serving).
+<sub>1,403 pages of olmOCR-Bench, 512 requests in flight. Costs assume $1.50 per GPU hour and a fully busy GPU. [All conditions](docs/TECHNICAL_REPORT.md#7-speed-and-serving).</sub>
 
-**Repository: [github.com/atdev-company/AtOCRServe](https://github.com/atdev-company/AtOCRServe)** (Apache-2.0). It runs these weights as they are.
+```bash
+sudo apt install libdeflate0
+git clone https://github.com/atdev-company/AtOCRServe && cd AtOCRServe
+pip install -r requirements.txt
+hf download atdev-company/AtOCR --local-dir models/ocr
+bash serve.sh fast                 # or: bash serve.sh original
+python read_pages.py page.png      # in a second terminal, once the server is ready
+```
+
+It needs Linux, an A100 80 GB, Python 3.12 and the CUDA toolkit. The endpoint speaks the OpenAI chat format on port 8300.
+
+**High-resolution scans.** A fast mode cuts margins, shrinks oversized text and rereads pages that loop. On 300 dpi pages it was another 2.3 times as fast, measured with an INT8 build of the earlier checkpoint. That build is not in the repository. There, fast mode runs on the original weights and has not been timed on the full set yet.
 
 ## Where it is weak
 
@@ -749,4 +782,6 @@ olmOCR-Bench stays the same: 79.35 on our engine, 79.28 on vLLM. vLLM ran with o
 
 ## License and credits
 
-AtOCR is fine-tuned from [OvisOCR3](https://huggingface.co/ATH-MaaS/OvisOCR3) (Apache-2.0), which builds on Qwen3.5-0.8B. The license of this repository and its weights will be announced here. Thanks to the authors of every benchmark above.
+[Apache License 2.0](LICENSE), for the code and the weights. Commercial use is allowed.
+
+AtOCR is fine-tuned from [OvisOCR3](https://huggingface.co/ATH-MaaS/OvisOCR3) (Apache-2.0), which builds on Qwen3.5-0.8B. Thanks to the authors of every benchmark above.
