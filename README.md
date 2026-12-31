@@ -218,6 +218,51 @@ A model that wins one benchmark and fails the next is no use in production. So w
 
 AtOCR reads every page once, with no retry. On the public tables it is in the top five on 8 of 14. Read three of those with care: the CC-OCR table only has older general models, the OmniDocBench v1.5 table is no longer updated, and our OHR-Bench tables were converted for search while the official ones were not.
 
+### Average over all benchmarks
+
+Thirteen models on eleven benchmarks, each benchmark counted the same. AtOCR is second of the ten models that have a score on all eleven, and OvisOCR3, the model it was built from, is first.
+
+| # | Model | Size | **Mean of 11** | MDPBench | Mean of 10, without MDPBench | Mean of 10, as scored |
+|---:|---|---:|---:|---:|---:|---:|
+| 1 | OvisOCR3 | 0.85B | **81.0** | 88.8 | 80.2 | 78.6 |
+| **2** | **AtOCR** | 0.85B | **79.3** | **88.4** | **78.4** | **78.6** |
+| 3 | Chandra OCR 2 | 5.3B | **78.9** | 79.7 | 78.8 | 79.4 |
+| 4 | Wasabi-30B | 30B | **78.7** | 89.1 | 77.6 | 75.2 |
+| 5 | dots.mocr | 3.0B | **78.1** | 80.5 | 77.9 | 78.5 |
+| 6 | MinerU2.5-Pro | 1.2B | **77.3** | 71.0 | 78.0 | 78.8 |
+| 7 | olmOCR-2-7B | 8.3B | **75.4** | 70.4 | 75.8 | 76.7 |
+| 8 | PepperOCR-VL | 4.5B | **75.1** | 82.3 | 74.4 | 74.7 |
+| 9 | Unlimited-OCR | 3.3B | **71.2** | 54.1 | 72.9 | 74.0 |
+| 10 | Xiaomi-OCR-0 | 0.87B | **61.2** | 73.0 | 60.0 | 62.4 |
+| – | Claude Haiku 5.5 (API) | not public | – | – | 84.3 | 84.8 |
+| – | BizOnAI-OCR | 8.8B | – | – | 78.0 | 78.7 |
+| – | LightOnOCR-3 | 0.85B | – | – | 73.5 | 74.2 |
+
+<sub>**How it is counted.** KDoc-OCRBench-V2 and olmOCR-Bench each have one item that rewards leaving out page headers and footers. It measures an output habit more than reading, so the first two means leave it out for every model. "As scored" keeps it, and that is the 78.6 in the chart at the top. **MDPBench** scores are from the [public ranking](https://huggingface.co/spaces/Delores-Lin/MDPBench-leaderboard), where some entries, such as PepperOCR-VL and Wasabi-30B, add steps like page rotation or a second read. AtOCR is our own run on the same public pages, and Xiaomi-OCR-0 is from the [OvisOCR3 model card](https://huggingface.co/ATH-MaaS/OvisOCR3). A dash means that no public score was found. **The other ten** are our own runs. OvisOCR3 got its better mode on two of them. PepperOCR-VL and Wasabi-30B were read once with their official prompts. KoOHR-lite is our own test. Differences under one point are too small to rank.</sub>
+
+<details>
+<summary><b>Every score behind the averages</b></summary>
+
+| Model | **Mean of 11** | MDPBench | OmniDoc v1.6 | OmniDoc v1.5 | olmOCR | CC-OCR | CORD | KDoc | KoOCR v1.2 | NVIDIA KO, F1 | KO-OCRAG | KoOHR-lite |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| OvisOCR3 | **81.0** | 88.8 | 96.7 | 96.5 | 80.7 | 81.6 | 91.7 | 76.5 | 77.5 | 85.0 | 32.6 | 83.8 |
+| **AtOCR** | **79.3** | **88.4** | **93.9** | **94.1** | **79.6** | **80.6** | **91.9** | **76.1** | **68.4** | **86.9** | **26.5** | **86.1** |
+| Chandra OCR 2 | **78.9** | 79.7 | 92.4 | 92.2 | 84.6 | 74.7 | 79.5 | 75.1 | 76.5 | 87.3 | 44.4 | 81.5 |
+| Wasabi-30B | **78.7** | 89.1 | 91.6 | 91.8 | 83.2 | 76.2 | 89.7 | 74.2 | 63.9 | 85.7 | 32.0 | 88.1 |
+| dots.mocr | **78.1** | 80.5 | 93.2 | 93.4 | 83.5 | 75.9 | 89.3 | 72.7 | 75.9 | 87.5 | 23.7 | 83.5 |
+| MinerU2.5-Pro | **77.3** | 71.0 | 95.3 | 95.0 | 80.9 | 76.5 | 89.2 | 69.2 | 77.2 | 83.2 | 30.6 | 82.5 |
+| olmOCR-2-7B | **75.4** | 70.4 | 86.2 | 86.0 | 79.9 | 74.9 | 95.1 | 67.5 | 60.8 | 91.2 | 34.6 | 82.2 |
+| PepperOCR-VL | **75.1** | 82.3 | 89.4 | 90.0 | 79.3 | 69.6 | 89.5 | 65.3 | 61.9 | 88.2 | 29.8 | 80.5 |
+| Unlimited-OCR | **71.2** | 54.1 | 93.9 | 94.1 | 77.4 | 72.0 | 80.3 | 60.4 | 74.3 | 70.3 | 28.3 | 78.2 |
+| Xiaomi-OCR-0 | **61.2** | 73.0 | 91.2 | 90.2 | 80.4 | 79.8 | 94.7 | 8.6 | 53.6 | 55.5 | 16.4 | 29.4 |
+| Claude Haiku 5.5 (API) | – | – | 91.3 | 91.4 | 83.0 | 86.8 | 93.4 | 78.3 | 71.7 | 89.9 | 69.0 | 88.1 |
+| BizOnAI-OCR | – | – | 87.1 | 87.6 | 81.4 | 73.9 | 88.0 | 72.4 | 73.9 | 89.4 | 42.3 | 84.2 |
+| LightOnOCR-3 | – | – | 89.8 | 89.5 | 82.6 | 73.8 | 89.5 | 65.8 | 74.5 | 74.4 | 20.6 | 74.3 |
+
+<sub>KDoc and olmOCR are shown without the header and footer item, so they differ from the official totals in the tables below.</sub>
+
+</details>
+
 <details>
 <summary><b>How even is it?</b> Ten open models on ten benchmarks</summary>
 
