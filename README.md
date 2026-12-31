@@ -65,7 +65,7 @@ Small does not mean single-purpose. AtOCR covers all of this with 0.85B paramete
 
 ## Languages
 
-Tested in 17 languages, with the same prompt and no language setting. Scores are from MDPBench, a public benchmark of digital and photographed pages, where AtOCR is 4th of 45 with 88.4 overall (91.8 on digital pages, 87.3 on photos).
+Tested in 17 languages, with the same prompt and no language setting. Scores are from MDPBench, a public benchmark of digital and photographed pages, where AtOCR is 4th of 45 with 88.4 overall (91.8 on digital pages, 87.3 on photos). In Korean it is 2nd of 45 with 94.4, behind Wasabi-30B with 95.0. The ranks place our own run in the public ranking.
 
 | Language | Score | Language | Score | Language | Score |
 |---|---:|---|---:|---|---:|
@@ -77,6 +77,18 @@ Tested in 17 languages, with the same prompt and no language setting. Scores are
 | French | 80.4 | Japanese | 80.1 | | |
 
 Scores compare models on the same pages. They do not rank languages against each other, because every language has its own pages. Other languages may work but were not tested. Charts, nested tables and picture descriptions were tested in Korean, English and Chinese only.
+
+### Train it on your own documents and it can beat a paid API
+
+Paid APIs are made to read every kind of document. On your own forms and terms, a small model trained on exactly those documents can be more accurate. AtOCR, a small model trained for documents, already scores higher in Korean than the paid APIs in the public MDPBench ranking:
+
+| Korean, MDPBench | AtOCR (0.85B) | Gemini 3 Pro | GPT-5.2 | Claude Sonnet 4.6 |
+|---|---:|---:|---:|---:|
+| Score | **94.4** | 85.5 | 65.4 | 64.3 |
+
+<sub>API scores are from the public ranking, AtOCR is our own run. Newer API models that are not in the ranking were not compared, and over our ten benchmarks Claude Haiku 5.5 is ahead of AtOCR (84.8 and 78.6). We have not yet measured a model trained on company data against an API. The gain depends on your documents and on how much data you have, so compare on your own files first.</sub>
+
+Training and serving both run on your own GPU, so no document leaves your network and there is no fee per page.
 
 ## Why we built it
 
