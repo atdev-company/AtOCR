@@ -1021,7 +1021,7 @@ for figure in page.find_all("figure", {"data-type": "chart"}):
 
 The model runs on plain vLLM, where it is as fast as other models of its size. For more speed, use our own engine.
 
-**[AtOCRServe](https://github.com/atdev-company/AtOCRServe)** (Apache-2.0) is our serving engine: GPU kernels, scheduler and HTTP server written from scratch for this one model on the A100. It runs the same weights as they are, with no conversion.
+**[AtOCRServe](https://github.com/atdev-company/AtOCRServe)** (Apache-2.0) is our serving engine: GPU kernels, scheduler and HTTP server written from scratch for this one model on the A100. It runs the same weights as they are, with no conversion. For more speed there are [INT8 weights](https://huggingface.co/atdev-company/AtOCR/blob/main/int8/atocr-int8.safetensors) as well.
 
 | Against | Speedup | olmOCR-Bench, engine and vLLM |
 |---|---:|---:|
@@ -1033,12 +1033,14 @@ The model runs on plain vLLM, where it is as fast as other models of its size. F
   <img src="docs/assets/serve.png" width="100%" alt="Pages finished over time. AtOCRServe reads 1,403 pages in 70.7 seconds with INT8 and in 79.5 seconds with the original weights, tuned vLLM in 203.1 seconds.">
 </picture>
 
-<sub>Further left is faster. 1,403 pages of olmOCR-Bench on one A100 80 GB, measured on an earlier checkpoint of the same model. vLLM is the fastest of its 26 full runs over 15 setups. The INT8 build is not included in the public engine.</sub>
+<sub>Further left is faster. 1,403 pages of olmOCR-Bench on one A100 80 GB, measured on an earlier checkpoint of the same model. vLLM is the fastest of its 26 full runs over 15 setups. The INT8 line is the INT8 build of that checkpoint. The INT8 weights of the current model are timed below.</sub>
 
 ![Pages per second on one A100. AtOCR reads 18.2 pages per second on our engine and 5.0 on vLLM. Other small models on vLLM read about 5.](docs/assets/serving.png)
 
 | Model on one A100 80 GB | Size | Pages per second | Seconds for 1,403 pages | GPU cost per 1,000 pages |
 |---|---:|---:|---:|---:|
+| **AtOCR, our engine, fast mode with INT8** | 0.85B | **22.2** | **63** | **$0.019** |
+| **AtOCR, our engine, fast mode** | 0.85B | **20.2** | **69** | **$0.021** |
 | **AtOCR, our engine** | 0.85B | **18.2** | **77** | **$0.023** |
 | Xiaomi-OCR-0 | 0.87B | 5.4 | 260 | $0.077 |
 | OvisOCR3 | 0.85B | 5.3 | 262 | $0.078 |
@@ -1053,12 +1055,15 @@ git clone https://github.com/atdev-company/AtOCRServe && cd AtOCRServe
 pip install -r requirements.txt
 hf download atdev-company/AtOCR --local-dir models/ocr
 bash serve.sh fast                 # or: bash serve.sh original
+                                   # fastest: INT8=1 bash serve.sh fast
 python read_pages.py page.png      # in a second terminal, once the server is ready
 ```
 
 It needs Linux, an A100 80 GB, Python 3.12 and the CUDA toolkit. The endpoint speaks the OpenAI chat format on port 8300.
 
-**High-resolution scans.** A fast mode cuts margins, shrinks oversized text and rereads pages that loop. On 300 dpi pages it was another 2.3 times as fast, measured with an INT8 build of the earlier checkpoint. That build is not in the repository. There, fast mode runs on the original weights and has not been timed on the full set yet.
+**High-resolution scans.** A fast mode cuts margins, shrinks oversized text and rereads pages that loop. On 300 dpi pages it is another 2.6 times as fast (131.0 and 50.7 s for 512 requests).
+
+**INT8.** The model repository has [INT8 weights](https://huggingface.co/atdev-company/AtOCR/blob/main/int8/atocr-int8.safetensors) (0.4 GB) for this engine. They take the 1,403 pages in fast mode from 69 to 63 seconds, and the scores stay level: olmOCR-Bench 79.26 and 79.25, KoOCR-Bench 0.828 and 0.828. vLLM and Transformers cannot read this file, they use the original weights.
 
 ## Where it is weak
 

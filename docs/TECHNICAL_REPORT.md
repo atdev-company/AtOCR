@@ -419,9 +419,9 @@ vLLM can be tuned further. With an earlier checkpoint of the same architecture w
 | Our engine, original weights | 79.5 | 2.56× | 78.74 |
 | Our engine, INT8 | 70.7 | **2.87×** | 78.69 |
 
-So expect about 2.6 times against a carefully tuned vLLM and 3.6 times against a default one. The INT8 build belongs to the earlier checkpoint and is not in the public repository.
+So expect about 2.6 times against a carefully tuned vLLM and 3.6 times against a default one. The INT8 build in this table belongs to the earlier checkpoint. For the current weights there is a [new INT8 file](https://huggingface.co/atdev-company/AtOCR/blob/main/int8/atocr-int8.safetensors): in fast mode it takes 63.3 s for the 1,403 pages, against 69.3 s with the original weights, and scores 79.25 against 79.26.
 
-For high-resolution scans the engine has a fast mode that cuts margins, shrinks oversized text and rereads pages that loop. On 512 requests at 300 dpi the INT8 build went from 124.1 to 53.1 s, another 2.3 times. With the current weights fast mode has not been timed on the full set yet.
+For high-resolution scans the engine has a fast mode that cuts margins, shrinks oversized text and rereads pages that loop. With the current weights, 512 requests at 300 dpi go from 131.0 to 50.7 s, another 2.6 times, and the 1,403 pages from 77.1 to 69.3 s. The scores stay level (79.34 and 79.26).
 
 Limits of the engine: A100 80 GB only, this model only, one image and one text per request, about 47 GB of GPU memory, no access control. The attention cache is stored in 8 bits. The code is public: [AtOCRServe](https://github.com/atdev-company/AtOCRServe).
 
