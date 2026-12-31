@@ -6,7 +6,7 @@
 
 - AtOCR is a 0.85B vision-language model that turns a document image into Markdown. It is fine-tuned from OvisOCR3.
 - **The main difference from OvisOCR3: AtOCR reads more kinds of content, and needs only one prompt for all of them.** OvisOCR3 uses a different prompt for each task, so a pipeline has to know what is in the image before it can ask.
-- Over ten OCR and RAG benchmarks it averages 78.6. OvisOCR3 averages 78.6 with its better mode chosen per benchmark, and the best open model we ran, with 5.3B parameters, 79.4.
+- Over eleven OCR and RAG benchmarks it averages 79.3, second of ten open models. OvisOCR3, with its better mode chosen on two benchmarks, is first with 81.0. Chandra OCR 2, with 5.3B parameters, is third with 78.9.
 - **It is strongest in RAG:** first of five open models on the mean of two RAG tests, and first of 11 in both public OHR-Bench tables.
 - One adaptation run of under two hours on one GPU raised Korean tables by 9.9 points on held-out pages.
 - With our own serving engine, [AtOCRServe](https://github.com/atdev-company/AtOCRServe), the model runs 3.6 times as fast as on vLLM on the same A100.
@@ -208,7 +208,7 @@ Unless noted, AtOCR reads each page once, with greedy decoding and no retry.
 
 ### 5.1 Ten-benchmark mean
 
-The chart in the README uses the ten benchmarks for which we ran all of these models. Each counts the same. Scales from 0 to 1 are multiplied by 100.
+This table uses the ten benchmarks for which we ran all of these models, with the official totals. The chart, also shown in the README, adds MDPBench and leaves out the header and footer item; its numbers are in the second table of this section. Each counts the same. Scales from 0 to 1 are multiplied by 100.
 
 ![Mean score against model size](assets/hero.png)
 

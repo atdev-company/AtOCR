@@ -13,7 +13,7 @@ Small model, all-round player: 17 languages, any document image, one prompt, cle
 <td width="25%" valign="top"><b>4. One prompt for any image</b><br><br>Page, chart, photo or all of them at once. <b>No step</b> to detect the content first</td>
 </tr>
 <tr>
-<td width="25%" valign="top"><b>5. Strong across the board</b><br><br><b>78.6</b> on average over ten benchmarks, one point behind the best open model we ran, which is 6 times larger</td>
+<td width="25%" valign="top"><b>5. 2nd over 11 benchmarks</b><br><br><b>79.3</b> on average, <b>2nd of 10</b> open models that have all 11 scores. Ahead of Chandra OCR 2 (5.3B) and Wasabi-30B (30B)</td>
 <td width="25%" valign="top"><b>6. Light, fast, cheap</b><br><br>0.85B, 1.7 GB, one GPU. <b>18 pages per second</b> on <a href="https://github.com/atdev-company/AtOCRServe">our engine</a>, about $0.02 per 1,000 pages</td>
 <td width="25%" valign="top"><b>7. Comes with its <a href="docs/FINE_TUNING.md">training kit</a></b><br><br><b>SFT, DPO, GRPO, distillation</b> and evaluation included. One run of <b>under 2 hours</b> raised Korean tables by 9.9 points. <a href="docs/FINE_TUNING.md">Read the manual</a></td>
 <td width="25%" valign="top"><b>8. Free for business</b><br><br><b>Apache 2.0</b> for the code, the weights and the serving engine</td>
@@ -22,10 +22,10 @@ Small model, all-round player: 17 languages, any document image, one prompt, cle
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.png">
-  <img src="docs/assets/hero.png" width="100%" alt="Accuracy against model size for ten open OCR models. AtOCR has 0.85B parameters, scores 78.6 on average over ten benchmarks and reads all 16 content types. The best open model tested, Chandra OCR 2, has 5.3B parameters and scores 79.4.">
+  <img src="docs/assets/hero.png" width="100%" alt="Accuracy against model size for ten open OCR models. AtOCR has 0.85B parameters, is second with 79.3 on average over eleven benchmarks and reads all 16 content types. OvisOCR3, also 0.85B, is first with 81.0. Chandra OCR 2 with 5.3B is third with 78.9.">
 </picture>
 
-<sub>Higher is lighter, further right is more accurate. Differences under one point are too small to rank. Color and bubble size: how many of [16 content types](#what-each-model-reads) a model scores 40 or more on, mostly in [our own test](docs/TECHNICAL_REPORT.md#52-content-types), which favors our output format. All numbers are from our own runs except the public OHR-Bench ranking. The MDPBench rank places our own run in the public ranking. The nested-table test is our own and mostly synthetic. Our engine is [AtOCRServe](https://github.com/atdev-company/AtOCRServe). [How the mean is built](docs/TECHNICAL_REPORT.md#51-ten-benchmark-mean).</sub>
+<sub>Higher is lighter, further right is more accurate. Differences under one point are too small to rank. Color and bubble size: how many of [16 content types](#what-each-model-reads) a model scores 40 or more on, mostly in [our own test](docs/TECHNICAL_REPORT.md#52-content-types), which favors our output format. All numbers are from our own runs except the public OHR-Bench ranking and the MDPBench scores of the other models. The MDPBench rank places our own run in the public ranking. The nested-table test is our own and mostly synthetic. Our engine is [AtOCRServe](https://github.com/atdev-company/AtOCRServe). [How the mean is built](#average-over-all-benchmarks).</sub>
 
 ## Small, but an all-rounder
 
@@ -86,7 +86,7 @@ Paid APIs are made to read every kind of document. On your own forms and terms, 
 |---|---:|---:|---:|---:|
 | Score | **94.4** | 85.5 | 65.4 | 64.3 |
 
-<sub>API scores are from the public ranking, AtOCR is our own run. Newer API models that are not in the ranking were not compared, and over our ten benchmarks Claude Haiku 5.5 is ahead of AtOCR (84.8 and 78.6). We have not yet measured a model trained on company data against an API. The gain depends on your documents and on how much data you have, so compare on your own files first.</sub>
+<sub>API scores are from the public ranking, AtOCR is our own run. Newer API models that are not in the ranking were not compared, and over the ten benchmarks that we ran on both, Claude Haiku 5.5 is ahead of AtOCR (84.3 and 78.4). We have not yet measured a model trained on company data against an API. The gain depends on your documents and on how much data you have, so compare on your own files first.</sub>
 
 Training and serving both run on your own GPU, so no document leaves your network and there is no fee per page.
 
@@ -238,7 +238,7 @@ Thirteen models on eleven benchmarks, each benchmark counted the same. AtOCR is 
 | – | BizOnAI-OCR | 8.8B | – | – | 78.0 | 78.7 |
 | – | LightOnOCR-3 | 0.85B | – | – | 73.5 | 74.2 |
 
-<sub>**How it is counted.** KDoc-OCRBench-V2 and olmOCR-Bench each have one item that rewards leaving out page headers and footers. It measures an output habit more than reading, so the first two means leave it out for every model. "As scored" keeps it, and that is the 78.6 in the chart at the top. **MDPBench** scores are from the [public ranking](https://huggingface.co/spaces/Delores-Lin/MDPBench-leaderboard), where some entries, such as PepperOCR-VL and Wasabi-30B, add steps like page rotation or a second read. AtOCR is our own run on the same public pages, and Xiaomi-OCR-0 is from the [OvisOCR3 model card](https://huggingface.co/ATH-MaaS/OvisOCR3). A dash means that no public score was found. **The other ten** are our own runs. OvisOCR3 got its better mode on two of them. PepperOCR-VL and Wasabi-30B were read once with their official prompts. KoOHR-lite is our own test. Differences under one point are too small to rank.</sub>
+<sub>**How it is counted.** KDoc-OCRBench-V2 and olmOCR-Bench each have one item that rewards leaving out page headers and footers. It measures an output habit more than reading, so the first two means leave it out for every model. "As scored" keeps it. The chart at the top shows the mean of 11. **MDPBench** scores are from the [public ranking](https://huggingface.co/spaces/Delores-Lin/MDPBench-leaderboard), where some entries, such as PepperOCR-VL and Wasabi-30B, add steps like page rotation or a second read. AtOCR is our own run on the same public pages, and Xiaomi-OCR-0 is from the [OvisOCR3 model card](https://huggingface.co/ATH-MaaS/OvisOCR3). A dash means that no public score was found. **The other ten** are our own runs. OvisOCR3 got its better mode on two of them. PepperOCR-VL and Wasabi-30B were read once with their official prompts. KoOHR-lite is our own test. Differences under one point are too small to rank.</sub>
 
 <details>
 <summary><b>Every score behind the averages</b></summary>
