@@ -1028,6 +1028,13 @@ The model runs on plain vLLM, where it is as fast as other models of its size. F
 | vLLM 0.31, default setup | **3.6 times** | 79.35 and 79.28 |
 | vLLM 0.31, fastest of 15 setups (earlier checkpoint) | **2.6 times** | 78.74 and 78.62 |
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/serve-dark.png">
+  <img src="docs/assets/serve.png" width="100%" alt="Pages finished over time. AtOCRServe reads 1,403 pages in 70.7 seconds with INT8 and in 79.5 seconds with the original weights, tuned vLLM in 203.1 seconds.">
+</picture>
+
+<sub>Further left is faster. 1,403 pages of olmOCR-Bench on one A100 80 GB, measured on an earlier checkpoint of the same model. vLLM is the fastest of its 26 full runs over 15 setups. The INT8 build is not included in the public engine.</sub>
+
 ![Pages per second on one A100. AtOCR reads 18.2 pages per second on our engine and 5.0 on vLLM. Other small models on vLLM read about 5.](docs/assets/serving.png)
 
 | Model on one A100 80 GB | Size | Pages per second | Seconds for 1,403 pages | GPU cost per 1,000 pages |
