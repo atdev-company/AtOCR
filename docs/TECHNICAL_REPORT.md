@@ -419,7 +419,7 @@ vLLM can be tuned further. With an earlier checkpoint of the same architecture w
 | Our engine, original weights | 79.5 | 2.56× | 78.74 |
 | Our engine, INT8 | 70.7 | **2.87×** | 78.69 |
 
-So expect about 2.6 times against a carefully tuned vLLM and 3.6 times against a default one. The INT8 build in this table belongs to the earlier checkpoint. For the current weights there is a [new INT8 file](https://huggingface.co/atdev-company/AtOCR/blob/main/int8/atocr-int8.safetensors): in fast mode it takes 63.3 s for the 1,403 pages, against 69.3 s with the original weights, and scores 79.25 against 79.26.
+So expect about 2.6 times against a carefully tuned vLLM and 3.6 times against a default one. The INT8 build in this table belongs to the earlier checkpoint. For the current weights there is a [new INT8 file](https://huggingface.co/atdev-company/AtOCR/blob/main/int8/atocr-int8.safetensors): in fast mode it takes 61.7 s for the 1,403 pages, against 69.3 s with the original weights, and scores 79.25 against 79.26.
 
 For high-resolution scans the engine has a fast mode that cuts margins, shrinks oversized text and rereads pages that loop. With the current weights, 512 requests at 300 dpi go from 131.0 to 50.7 s, another 2.6 times, and the 1,403 pages from 77.1 to 69.3 s. The scores stay level (79.34 and 79.26).
 
