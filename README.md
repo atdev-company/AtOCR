@@ -22,10 +22,10 @@ Small model, all-round player: 17 languages, any document image, one prompt, cle
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.png">
-  <img src="docs/assets/hero.png" width="100%" alt="Accuracy against model size for ten open OCR models. AtOCR has 0.85B parameters, scores 78.6 on average over ten benchmarks and reads all six content types. The best open model tested, Chandra OCR 2, has 5.3B parameters and scores 79.4.">
+  <img src="docs/assets/hero.png" width="100%" alt="Accuracy against model size for ten open OCR models. AtOCR has 0.85B parameters, scores 78.6 on average over ten benchmarks and reads all 16 content types. The best open model tested, Chandra OCR 2, has 5.3B parameters and scores 79.4.">
 </picture>
 
-<sub>Higher is lighter, further right is more accurate. Differences under one point are too small to rank. Color: how many of text, tables, nested tables, checkboxes, charts and photo captions a model scores 40 or more on in [our own test](docs/TECHNICAL_REPORT.md#52-content-types), which favors our output format. All numbers are from our own runs except the public OHR-Bench ranking. The MDPBench rank places our own run in the public ranking. The nested-table test is our own and mostly synthetic. Our engine is [AtOCRServe](https://github.com/atdev-company/AtOCRServe). [How the mean is built](docs/TECHNICAL_REPORT.md#51-ten-benchmark-mean).</sub>
+<sub>Higher is lighter, further right is more accurate. Differences under one point are too small to rank. Color and bubble size: how many of [16 content types](#what-each-model-reads) a model scores 40 or more on, mostly in [our own test](docs/TECHNICAL_REPORT.md#52-content-types), which favors our output format. All numbers are from our own runs except the public OHR-Bench ranking. The MDPBench rank places our own run in the public ranking. The nested-table test is our own and mostly synthetic. Our engine is [AtOCRServe](https://github.com/atdev-company/AtOCRServe). [How the mean is built](docs/TECHNICAL_REPORT.md#51-ten-benchmark-mean).</sub>
 
 ## Small, but an all-rounder
 
@@ -37,6 +37,31 @@ Small does not mean single-purpose. AtOCR covers all of this with 0.85B paramete
 | **Images** | Digital pages (91.8 on MDPBench), photographed pages (87.3), scans, single charts and figures |
 | **Content** | Text, merged and nested tables, formulas, charts, diagrams, checkboxes, stamps, signatures |
 | **Use** | Plain transcription, search and RAG, or a base for your own domain |
+
+### What each model reads
+
+| Content | **AtOCR** | Chandra OCR 2 | BizOnAI-OCR | OvisOCR3 | LightOnOCR-3 | dots.mocr | olmOCR-2-7B | MinerU2.5-Pro | Unlimited-OCR | Xiaomi-OCR-0 |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| Text | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Tables | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Merged cells | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Tables inside tables | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Table titles | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Table notes | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | – |
+| Formulas | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Charts | ✓ | ✓ | – | – | – | ✓ | – | – | – | – |
+| Flow and organization charts | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | – |
+| Infographics | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
+| Maps | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | – |
+| Photo descriptions | ✓ | ✓ | ✓ | ✓ | – | – | – | – | – | – |
+| Checkboxes | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | – |
+| Stamps and signatures | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | – | – | – |
+| Logos | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | – | – | – |
+| QR codes and barcodes | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | – | – |
+| **Types read, of 16** | **16** | **16** | 15 | 15 | 14 | 13 | 11 | 10 | 7 | 7 |
+| Size | 0.85B | 5.3B | 8.8B | 0.85B | 0.85B | 3B | 8.3B | 1.2B | 3.3B | 0.87B |
+
+<sub>✓: 40 points or more out of 100, the same rule for every model. Mostly our own test pages, many of them synthetic, in our output format, which favors AtOCR ([details](docs/TECHNICAL_REPORT.md#52-content-types)). Formulas: OmniDocBench v1.6. Each other model ran in its best setup, OvisOCR3 also in its figure mode. A ✓ says that a model reads the type, not that it reads it best: Chandra OCR 2 is ahead on maps and diagrams, and on charts from real documents. Stamps, logos and codes count when the output says that they are there. Few pages have maps (36), stamps or signatures (33) and codes (14).</sub>
 
 ## Languages
 
@@ -1030,10 +1055,10 @@ The model runs on plain vLLM, where it is as fast as other models of its size. F
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/serve-dark.png">
-  <img src="docs/assets/serve.png" width="100%" alt="Pages finished over time. AtOCRServe reads 1,403 pages in 70.7 seconds with INT8 and in 79.5 seconds with the original weights, tuned vLLM in 203.1 seconds.">
+  <img src="docs/assets/serve.png" width="100%" alt="Pages finished over time. AtOCRServe reads 1,403 pages in 63.3 seconds with INT8 and in 69.3 seconds with the original weights, tuned vLLM in 203.1 seconds.">
 </picture>
 
-<sub>Further left is faster. 1,403 pages of olmOCR-Bench on one A100 80 GB, measured on an earlier checkpoint of the same model. vLLM is the fastest of its 26 full runs over 15 setups. The INT8 line is the INT8 build of that checkpoint. The INT8 weights of the current model are timed below.</sub>
+<sub>Further left is faster. 1,403 pages of olmOCR-Bench on one A100 80 GB, both lines of AtOCRServe with the public weights in fast mode (INT8: one run, original weights: mean of two). vLLM ran an earlier checkpoint of the same model at full image size and is the fastest of its 26 full runs over 15 setups. Fast mode also shrinks images, which would help vLLM too, so this chart shows times and not a like-for-like speedup. The table above has that.</sub>
 
 ![Pages per second on one A100. AtOCR reads 18.2 pages per second on our engine and 5.0 on vLLM. Other small models on vLLM read about 5.](docs/assets/serving.png)
 
