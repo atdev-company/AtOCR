@@ -20,9 +20,12 @@ Small model, all-round player: 17 languages, any document image, one prompt, cle
 </tr>
 </table>
 
-![Mean score over ten OCR and RAG benchmarks against model size. AtOCR has 0.85B parameters and scores 78.6, marked by a solid blue line. The best open model tested, Chandra OCR 2, has 5.3B parameters and scores 79.4.](docs/assets/hero.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.png">
+  <img src="docs/assets/hero.png" width="100%" alt="Accuracy against model size for ten open OCR models. AtOCR has 0.85B parameters, scores 78.6 on average over ten benchmarks and reads all six content types. The best open model tested, Chandra OCR 2, has 5.3B parameters and scores 79.4.">
+</picture>
 
-<sub>All numbers are from our own runs except the public OHR-Bench ranking. The MDPBench rank places our own run in the public ranking. The nested-table test is our own and mostly synthetic. Our engine is [AtOCRServe](https://github.com/atdev-company/AtOCRServe). [How the mean is built](docs/TECHNICAL_REPORT.md#51-ten-benchmark-mean).</sub>
+<sub>Higher is lighter, further right is more accurate. Differences under one point are too small to rank. Color: how many of text, tables, nested tables, checkboxes, charts and photo captions a model scores 40 or more on in [our own test](docs/TECHNICAL_REPORT.md#52-content-types), which favors our output format. All numbers are from our own runs except the public OHR-Bench ranking. The MDPBench rank places our own run in the public ranking. The nested-table test is our own and mostly synthetic. Our engine is [AtOCRServe](https://github.com/atdev-company/AtOCRServe). [How the mean is built](docs/TECHNICAL_REPORT.md#51-ten-benchmark-mean).</sub>
 
 ## Small, but an all-rounder
 
