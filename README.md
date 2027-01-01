@@ -5,6 +5,13 @@ Small model, all-round player: 17 languages, any document image, one prompt, cle
 
 <p align="center"><a href="docs/TECHNICAL_REPORT.md">Technical report</a> · <a href="#built-for-rag">RAG</a> · <a href="#benchmarks">Benchmarks</a> · <a href="#languages">17 languages</a> · <a href="#quick-start">Quick start</a> · <a href="#output-format">Output format</a> · <a href="docs/FINE_TUNING.md">Fine-tuning manual</a> · <a href="https://github.com/atdev-company/AtOCRServe">Serving engine</a> · <a href="https://huggingface.co/atdev-company/AtOCR">Weights on Hugging Face</a></p>
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.png">
+  <img src="docs/assets/hero.png" width="100%" alt="Accuracy against model size for ten open OCR models. AtOCR has 0.85B parameters, is second with 79.3 on average over eleven benchmarks and reads all 16 content types. OvisOCR3, also 0.85B, is first with 81.0. Chandra OCR 2 with 5.3B is third with 78.9.">
+</picture>
+
+<sub>Higher is lighter, further right is more accurate. Differences under one point are too small to rank. Color and bubble size: how many of [16 content types](#what-each-model-reads) a model scores 40 or more on, mostly in [our own test](docs/TECHNICAL_REPORT.md#52-content-types), which favors our output format. All numbers are from our own runs except the public OHR-Bench ranking and the MDPBench scores of the other models. The MDPBench rank places our own run in the public ranking. The nested-table test is our own and mostly synthetic. Our engine is [AtOCRServe](https://github.com/atdev-company/AtOCRServe). [How the mean is built](#average-over-all-benchmarks).</sub>
+
 <table>
 <tr>
 <td width="25%" valign="top"><b>1. Top open model in our RAG tests</b><br><br><b>1st</b> of 5 open models on the mean of two RAG tests, and 1st of 11 in both public OHR-Bench tables</td>
@@ -19,13 +26,6 @@ Small model, all-round player: 17 languages, any document image, one prompt, cle
 <td width="25%" valign="top"><b>8. Free for business</b><br><br><b>Apache 2.0</b> for the code, the weights and the serving engine</td>
 </tr>
 </table>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.png">
-  <img src="docs/assets/hero.png" width="100%" alt="Accuracy against model size for ten open OCR models. AtOCR has 0.85B parameters, is second with 79.3 on average over eleven benchmarks and reads all 16 content types. OvisOCR3, also 0.85B, is first with 81.0. Chandra OCR 2 with 5.3B is third with 78.9.">
-</picture>
-
-<sub>Higher is lighter, further right is more accurate. Differences under one point are too small to rank. Color and bubble size: how many of [16 content types](#what-each-model-reads) a model scores 40 or more on, mostly in [our own test](docs/TECHNICAL_REPORT.md#52-content-types), which favors our output format. All numbers are from our own runs except the public OHR-Bench ranking and the MDPBench scores of the other models. The MDPBench rank places our own run in the public ranking. The nested-table test is our own and mostly synthetic. Our engine is [AtOCRServe](https://github.com/atdev-company/AtOCRServe). [How the mean is built](#average-over-all-benchmarks).</sub>
 
 ## Small, but an all-rounder
 
