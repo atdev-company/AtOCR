@@ -176,13 +176,13 @@ RAG needs more than correct letters. The search has to find the right passage, a
 
 ![Mean of two RAG tests. Claude Sonnet 5.5 76.3, Claude Haiku 5.5 75.4, AtOCR 74.2, BizOnAI-OCR 72.8, Chandra OCR 2 72.1, OvisOCR3 71.9, dots.mocr 71.5.](docs/assets/rag.png)
 
-**Among the five open models we ran on both tests, AtOCR is first**, ahead of models with 3 to 9 billion parameters. Only the paid Claude APIs score higher. On questions about charts in OHR-Bench it gets 55.0, against 22.3 for OvisOCR3 with one prompt per page.
+**Among the five open models we ran on both tests, AtOCR is first**, ahead of models with 3 to 9 billion parameters. Of the models we ran on both, only the paid Claude APIs score higher. PepperOCR-VL and Wasabi-30B were not run on OHR-Bench, so they are not in this comparison. On KoOHR-lite alone, Wasabi-30B, with 30B parameters, is ahead of AtOCR (88.1 and 86.1), and PepperOCR-VL gets 80.5. On questions about charts in OHR-Bench it gets 55.0, against 22.3 for OvisOCR3 with one prompt per page.
 
 | RAG test | AtOCR | OvisOCR3 | Where AtOCR stands |
 |---|---:|---:|---|
 | OHR-Bench, retrieval | **62.3** | 59.9 | 1st of 11 in the public ranking |
 | OHR-Bench, answers | **35.9** | 34.3 | 1st of 11 in the public ranking |
-| KoOHR-lite (Korean, ours) | **86.1** | 83.8 | 1st of 13 open models, 3rd with paid APIs |
+| KoOHR-lite (Korean, ours) | **86.1** | 83.8 | 2nd of 15 open models, behind Wasabi-30B (88.1) |
 | Allganize RAG (Korean) | 82.6 | **82.8** | Level, within the error range |
 | InduOCRBench, RAG | 69.5 | **71.5** | Behind |
 | **Mean of the five** | **67.3** | 66.5 | |
@@ -212,7 +212,7 @@ A model that wins one benchmark and fails the next is no use in production. So w
 | **RAG on OCR output** | | | | |
 | OHR-Bench, retrieval (RAG) | 62.3 | **1** / 11 | public ranking | AtOCR 62.3 |
 | OHR-Bench, answers (RAG) | 35.9 | **1** / 11 | public ranking | AtOCR 35.9 |
-| KoOHR-lite (Korean RAG, ours) | 86.14 | **3** / 15 | our own runs | Claude Sonnet 5.5 (API) 90.10 |
+| KoOHR-lite (Korean RAG, ours) | 86.14 | **4** / 17 | our own runs | Claude Sonnet 5.5 (API) 90.10 |
 | Allganize RAG (Korean) | 82.58 | **2** / 3 | our own runs | OvisOCR3 82.75 |
 | InduOCRBench, RAG | 69.5 | **2** / 2 | our own runs | OvisOCR3 71.5 |
 
@@ -264,9 +264,9 @@ Thirteen models on eleven benchmarks, each benchmark counted the same. AtOCR is 
 </details>
 
 <details>
-<summary><b>How even is it?</b> Ten open models on ten benchmarks</summary>
+<summary><b>How even is it?</b> Twelve open models on ten benchmarks</summary>
 
-![AtOCR against nine other open models on each of ten benchmarks. It is in the top five on seven of them.](docs/assets/benchmarks.png)
+![AtOCR against eleven other open models, among them PepperOCR-VL and Wasabi-30B, on each of ten benchmarks. It is in the top six on seven of them.](docs/assets/benchmarks.png)
 
 </details>
 
@@ -721,7 +721,7 @@ Source of the public scores: [OHR-Bench](https://github.com/opendatalab/OHR-Benc
 </details>
 
 <details>
-<summary><b>KoOHR-lite (Korean RAG, ours)</b>: 3 of 15, our own runs</summary>
+<summary><b>KoOHR-lite (Korean RAG, ours)</b>: 4 of 17, our own runs</summary>
 
 303 questions on Korean documents. Share with the answer in the top 2 results. Our own test, so there is no public ranking.
 
@@ -730,19 +730,21 @@ Source of the public scores: [OHR-Bench](https://github.com/opendatalab/OHR-Benc
 |  | Perfect text (ceiling) | – | 91.80 | 96.20 | – |
 | 1 | Claude Sonnet 5.5 (API) | – | 90.10 | 95.71 | 97.36 |
 | 2 | Claude Haiku 5.5 (API) | – | 88.12 | 95.10 | 96.70 |
-| **3** | **AtOCR** | **0.85B** | **86.14** | **95.13** | **96.37** |
-| 4 | BizOnAI-OCR | 8.8B | 84.16 | 94.80 | 96.37 |
-| 5 | OvisOCR3 | 0.85B | 83.83 | 94.62 | 96.04 |
-| 6 | dots.mocr | 3.0B | 83.50 | 94.40 | 96.37 |
-| 7 | MinerU2.5-Pro | 1.2B | 82.51 | 94.64 | 96.04 |
-| 8 | olmOCR-2-7B | 8.3B | 82.18 | 94.07 | 96.04 |
-| 9 | Chandra OCR 2 | 5.3B | 81.52 | 94.11 | 96.70 |
-| 10 | PaddleOCR-VL-1.6 | 0.96B | 81.20 | 94.60 | – |
-| 11 | Unlimited-OCR | 3.3B | 78.22 | 93.44 | 94.72 |
-| 12 | LightOnOCR-3 | 0.85B | 74.26 | 91.22 | 94.39 |
-| 13 | Nemotron OCR v2 | 84M | 72.61 | 91.63 | 95.38 |
-| 14 | OvisOCR2 | 0.85B | 66.70 | 90.90 | – |
-| 15 | Xiaomi-OCR-0 | 0.87B | 29.37 | 69.48 | 78.22 |
+| 2 | Wasabi-30B | 30B | 88.12 | 95.13 | 95.71 |
+| **4** | **AtOCR** | **0.85B** | **86.14** | **95.13** | **96.37** |
+| 5 | BizOnAI-OCR | 8.8B | 84.16 | 94.80 | 96.37 |
+| 6 | OvisOCR3 | 0.85B | 83.83 | 94.62 | 96.04 |
+| 7 | dots.mocr | 3.0B | 83.50 | 94.40 | 96.37 |
+| 8 | MinerU2.5-Pro | 1.2B | 82.51 | 94.64 | 96.04 |
+| 9 | olmOCR-2-7B | 8.3B | 82.18 | 94.07 | 96.04 |
+| 10 | Chandra OCR 2 | 5.3B | 81.52 | 94.11 | 96.70 |
+| 11 | PaddleOCR-VL-1.6 | 0.96B | 81.20 | 94.60 | – |
+| 12 | PepperOCR-VL | 4.5B | 80.53 | 93.90 | 95.05 |
+| 13 | Unlimited-OCR | 3.3B | 78.22 | 93.44 | 94.72 |
+| 14 | LightOnOCR-3 | 0.85B | 74.26 | 91.22 | 94.39 |
+| 15 | Nemotron OCR v2 | 84M | 72.61 | 91.63 | 95.38 |
+| 16 | OvisOCR2 | 0.85B | 66.70 | 90.90 | – |
+| 17 | Xiaomi-OCR-0 | 0.87B | 29.37 | 69.48 | 78.22 |
 
 All rows are our own runs.
 

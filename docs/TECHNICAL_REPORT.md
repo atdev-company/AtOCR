@@ -237,7 +237,7 @@ What to know when reading it:
 - **KoOHR-lite** is our own test. The other nine are public.
 - Differences under one point between models are too small to rank them.
 
-![Ten open models on ten benchmarks](assets/benchmarks.png)
+![Twelve open models on ten benchmarks](assets/benchmarks.png)
 
 **With MDPBench and without the header and footer item.** KDoc-OCRBench-V2 and olmOCR-Bench each have one item that rewards leaving out page headers and footers, which measures an output habit more than reading. This table leaves it out for every model and adds the public MDPBench scores. AtOCR is our own run there, Xiaomi-OCR-0 is from the OvisOCR3 model card, and a dash means that no public score was found.
 
@@ -307,7 +307,7 @@ The rank comes from the public ranking where there is one, and from our own runs
 | **RAG on OCR output** | | | | |
 | OHR-Bench, retrieval (RAG) | 62.3 | **1** / 11 | public ranking | AtOCR 62.3 |
 | OHR-Bench, answers (RAG) | 35.9 | **1** / 11 | public ranking | AtOCR 35.9 |
-| KoOHR-lite (Korean RAG, ours) | 86.14 | **3** / 15 | our own runs | Claude Sonnet 5.5 (API) 90.10 |
+| KoOHR-lite (Korean RAG, ours) | 86.14 | **4** / 17 | our own runs | Claude Sonnet 5.5 (API) 90.10 |
 | Allganize RAG (Korean) | 82.58 | **2** / 3 | our own runs | OvisOCR3 82.75 |
 | InduOCRBench, RAG | 69.5 | **2** / 2 | our own runs | OvisOCR3 71.5 |
 
@@ -331,13 +331,13 @@ Two RAG tests were run on several models with the same search setup: OHR-Bench r
 | OvisOCR3 | 0.85B | 59.9 | 83.8 | 71.9 |
 | dots.mocr | 3.0B | 59.6 | 83.5 | 71.5 |
 
-AtOCR is first among the five open models, by 1.4 points over the next one. On all five RAG tests we have:
+AtOCR is first among the five open models, by 1.4 points over the next one. PepperOCR-VL and Wasabi-30B were not run on OHR-Bench, so they are not in this comparison. On KoOHR-lite alone, Wasabi-30B, with 30B parameters, is ahead of AtOCR (88.1 and 86.1), and PepperOCR-VL gets 80.5. On all five RAG tests we have:
 
 | RAG test | AtOCR | OvisOCR3 | Where AtOCR stands |
 |---|---:|---:|---|
 | OHR-Bench, retrieval | **62.3** | 59.9 | 1st of 11 in the public ranking |
 | OHR-Bench, answers | **35.9** | 34.3 | 1st of 11 in the public ranking |
-| KoOHR-lite (Korean, ours) | **86.1** | 83.8 | 1st of 13 open models, 3rd with paid APIs |
+| KoOHR-lite (Korean, ours) | **86.1** | 83.8 | 2nd of 15 open models, behind Wasabi-30B (88.1) |
 | Allganize RAG (Korean) | 82.6 | **82.8** | Level, within the error range |
 | InduOCRBench, RAG | 69.5 | **71.5** | Behind |
 | **Mean of the five** | **67.3** | 66.5 | |
@@ -520,7 +520,7 @@ Every table lists the public ranking with AtOCR placed in it. Where we also ran 
 Source of the public scores: [OmniDocBench v1.6](https://github.com/opendatalab/OmniDocBench).
 
 <details>
-<summary>Same benchmark, only models we ran ourselves: AtOCR is 5 of 13</summary>
+<summary>Same benchmark, only models we ran ourselves: AtOCR is 5 of 15</summary>
 
 | # | Model | Size | Overall | Text edit dist. ↓ | Formula CDM | Table TEDS | Reading order ↓ |
 |---:|---|---:|---:|---:|---:|---:|---:|
@@ -532,11 +532,13 @@ Source of the public scores: [OmniDocBench v1.6](https://github.com/opendatalab/
 | 6 | dots.mocr | 3.0B | 93.24 | 0.041 | 93.23 | 90.55 | 0.128 |
 | 7 | Claude Sonnet 5.5 (API) | – | 92.81 | 0.060 | 93.26 | 91.15 | 0.146 |
 | 8 | Chandra OCR 2 | 5.3B | 92.35 | 0.062 | 95.33 | 87.92 | 0.151 |
-| 9 | Claude Haiku 5.5 (API) | – | 91.25 | 0.080 | 91.48 | 90.27 | 0.164 |
-| 10 | Xiaomi-OCR-0 | 0.87B | 91.21 | 0.057 | 95.15 | 84.22 | 0.163 |
-| 11 | LightOnOCR-3 | 0.85B | 89.80 | 0.085 | 91.12 | 86.74 | 0.168 |
-| 12 | BizOnAI-OCR | 8.8B | 87.13 | 0.112 | 90.33 | 82.27 | 0.206 |
-| 13 | olmOCR-2-7B | 8.3B | 86.19 | 0.105 | 90.16 | 78.96 | 0.213 |
+| 9 | Wasabi-30B | 30B | 91.59 | 0.049 | 91.56 | 88.07 | 0.141 |
+| 10 | Claude Haiku 5.5 (API) | – | 91.25 | 0.080 | 91.48 | 90.27 | 0.164 |
+| 11 | Xiaomi-OCR-0 | 0.87B | 91.21 | 0.057 | 95.15 | 84.22 | 0.163 |
+| 12 | LightOnOCR-3 | 0.85B | 89.80 | 0.085 | 91.12 | 86.74 | 0.168 |
+| 13 | PepperOCR-VL | 4.5B | 89.43 | 0.039 | 93.79 | 78.37 | 0.137 |
+| 14 | BizOnAI-OCR | 8.8B | 87.13 | 0.112 | 90.33 | 82.27 | 0.206 |
+| 15 | olmOCR-2-7B | 8.3B | 86.19 | 0.105 | 90.16 | 78.96 | 0.213 |
 
 </details>
 
@@ -594,7 +596,7 @@ Source of the public scores: [OmniDocBench v1.6](https://github.com/opendatalab/
 Source of the public scores: [OmniDocBench v1.5](https://github.com/opendatalab/OmniDocBench/tree/v1_5).
 
 <details>
-<summary>Same benchmark, only models we ran ourselves: AtOCR is 4 of 12</summary>
+<summary>Same benchmark, only models we ran ourselves: AtOCR is 4 of 14</summary>
 
 | # | Model | Size | Overall | Text edit dist. ↓ | Formula CDM | Table TEDS | Reading order ↓ |
 |---:|---|---:|---:|---:|---:|---:|---:|
@@ -605,11 +607,13 @@ Source of the public scores: [OmniDocBench v1.5](https://github.com/opendatalab/
 | 5 | Unlimited-OCR | 3.3B | 94.05 | 0.046 | 96.11 | 90.67 | 0.051 |
 | 6 | dots.mocr | 3.0B | 93.44 | 0.036 | 93.53 | 90.40 | 0.036 |
 | 7 | Chandra OCR 2 | 5.3B | 92.17 | 0.065 | 95.05 | 87.99 | 0.067 |
-| 8 | Claude Haiku 5.5 (API) | – | 91.45 | 0.079 | 92.35 | 89.85 | 0.080 |
-| 9 | Xiaomi-OCR-0 | 0.87B | 90.25 | 0.061 | 94.36 | 82.47 | 0.080 |
-| 10 | LightOnOCR-3 | 0.85B | 89.49 | 0.093 | 90.83 | 86.99 | 0.087 |
-| 11 | BizOnAI-OCR | 8.8B | 87.55 | 0.119 | 92.67 | 81.91 | 0.128 |
-| 12 | olmOCR-2-7B | 8.3B | 86.05 | 0.108 | 90.91 | 78.03 | 0.110 |
+| 8 | Wasabi-30B | 30B | 91.80 | 0.052 | 92.95 | 87.61 | 0.051 |
+| 9 | Claude Haiku 5.5 (API) | – | 91.45 | 0.079 | 92.35 | 89.85 | 0.080 |
+| 10 | Xiaomi-OCR-0 | 0.87B | 90.25 | 0.061 | 94.36 | 82.47 | 0.080 |
+| 11 | PepperOCR-VL | 4.5B | 90.00 | 0.039 | 95.28 | 78.68 | 0.045 |
+| 12 | LightOnOCR-3 | 0.85B | 89.49 | 0.093 | 90.83 | 86.99 | 0.087 |
+| 13 | BizOnAI-OCR | 8.8B | 87.55 | 0.119 | 92.67 | 81.91 | 0.128 |
+| 14 | olmOCR-2-7B | 8.3B | 86.05 | 0.108 | 90.91 | 78.03 | 0.110 |
 
 </details>
 
@@ -710,7 +714,7 @@ Source of the public scores: [MDPBench](https://huggingface.co/spaces/Delores-Li
 Source of the public scores: [olmOCR-Bench](https://github.com/allenai/olmocr/tree/main/olmocr/bench).
 
 <details>
-<summary>Same benchmark, only models we ran ourselves: AtOCR is 11 of 14</summary>
+<summary>Same benchmark, only models we ran ourselves: AtOCR is 11 of 16</summary>
 
 | # | Model | Size | Overall | arXiv math | Old scans math | Tables | Old scans | Headers/footers | Multi-column | Tiny text |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -726,8 +730,10 @@ Source of the public scores: [olmOCR-Bench](https://github.com/allenai/olmocr/tr
 | 10 | olmOCR-2-7B | 8.3B | 81.9 | 84.5 | 79.0 | 82.3 | 47.0 | 95.9 | 83.9 | 83.3 |
 | **11** | **AtOCR** | **0.85B** | **79.4** | **85.5** | **75.3** | **85.3** | **38.6** | **77.8** | **82.8** | **91.0** |
 | 12 | Unlimited-OCR | 3.3B | 79.3 | 85.6 | 72.5 | 81.4 | 35.0 | 92.6 | 80.4 | 87.8 |
-| 13 | OvisOCR3 (default mode) | 0.85B | 72.6 | 89.4 | 73.4 | 88.3 | 34.8 | 18.4 | 85.2 | 92.3 |
-| 14 | OvisOCR2 | 0.85B | 72.5 | 88.8 | 78.4 | 87.2 | 34.0 | 18.4 | 82.6 | 92.3 |
+| 13 | PepperOCR-VL | 4.5B | 76.0 | 86.4 | 80.6 | 70.0 | 43.7 | 52.8 | 82.2 | 92.8 |
+| 14 | Wasabi-30B | 30B | 74.9 | 86.5 | 84.1 | 89.7 | 44.9 | 16.8 | 84.6 | 93.4 |
+| 15 | OvisOCR3 (default mode) | 0.85B | 72.6 | 89.4 | 73.4 | 88.3 | 34.8 | 18.4 | 85.2 | 92.3 |
+| 16 | OvisOCR2 | 0.85B | 72.5 | 88.8 | 78.4 | 87.2 | 34.0 | 18.4 | 82.6 | 92.3 |
 
 </details>
 
@@ -753,7 +759,7 @@ Mean of document text, document parsing and table parsing. The public rows are g
 Source of the public scores: [CC-OCR](https://arxiv.org/abs/2412.02210).
 
 <details>
-<summary>Same benchmark, only models we ran ourselves: AtOCR is 4 of 13</summary>
+<summary>Same benchmark, only models we ran ourselves: AtOCR is 4 of 15</summary>
 
 | # | Model | Size | Mean of 3 | Korean | Document text | Document parsing | Table parsing |
 |---:|---|---:|---:|---:|---:|---:|---:|
@@ -764,12 +770,14 @@ Source of the public scores: [CC-OCR](https://arxiv.org/abs/2412.02210).
 | 5 | Xiaomi-OCR-0 | 0.87B | 79.81 | 47.76 | 87.90 | 67.53 | 84.00 |
 | 6 | OvisOCR2 | 0.85B | 79.43 | 69.50 | 88.40 | 67.90 | 82.00 |
 | 7 | MinerU2.5-Pro | 1.2B | 76.51 | 61.86 | 82.80 | 68.56 | 78.18 |
-| 8 | dots.mocr | 3.0B | 75.94 | 51.02 | 87.74 | 67.08 | 73.00 |
-| 9 | olmOCR-2-7B | 8.3B | 74.95 | 77.39 | 89.88 | 68.13 | 66.83 |
-| 10 | Chandra OCR 2 | 5.3B | 74.70 | 47.22 | 86.23 | 64.76 | 73.11 |
-| 11 | BizOnAI-OCR | 8.8B | 73.86 | 56.55 | 87.28 | 64.92 | 69.39 |
-| 12 | LightOnOCR-3 | 0.85B | 73.82 | 65.78 | 84.07 | 65.90 | 71.48 |
-| 13 | Unlimited-OCR | 3.3B | 72.03 | 39.05 | 80.08 | 68.34 | 67.66 |
+| 8 | Wasabi-30B | 30B | 76.16 | 81.44 | 87.17 | 66.44 | 74.87 |
+| 9 | dots.mocr | 3.0B | 75.94 | 51.02 | 87.74 | 67.08 | 73.00 |
+| 10 | olmOCR-2-7B | 8.3B | 74.95 | 77.39 | 89.88 | 68.13 | 66.83 |
+| 11 | Chandra OCR 2 | 5.3B | 74.70 | 47.22 | 86.23 | 64.76 | 73.11 |
+| 12 | BizOnAI-OCR | 8.8B | 73.86 | 56.55 | 87.28 | 64.92 | 69.39 |
+| 13 | LightOnOCR-3 | 0.85B | 73.82 | 65.78 | 84.07 | 65.90 | 71.48 |
+| 14 | Unlimited-OCR | 3.3B | 72.03 | 39.05 | 80.08 | 68.34 | 67.66 |
+| 15 | PepperOCR-VL | 4.5B | 69.59 | 81.79 | 89.84 | 64.17 | 54.77 |
 
 </details>
 
@@ -802,7 +810,7 @@ Source of the public scores: [CC-OCR](https://arxiv.org/abs/2412.02210).
 Source of the public scores: [CORD receipts](https://arxiv.org/abs/2412.02210).
 
 <details>
-<summary>Same benchmark, only models we ran ourselves: AtOCR is 5 of 13</summary>
+<summary>Same benchmark, only models we ran ourselves: AtOCR is 5 of 15</summary>
 
 | # | Model | Size | F1 |
 |---:|---|---:|---:|
@@ -812,13 +820,15 @@ Source of the public scores: [CORD receipts](https://arxiv.org/abs/2412.02210).
 | 4 | Claude Sonnet 5.5 (API) | – | 92.49 |
 | **5** | **AtOCR** | **0.85B** | **91.94** |
 | 6 | OvisOCR3 | 0.85B | 91.66 |
-| 7 | LightOnOCR-3 | 0.85B | 89.47 |
-| 8 | dots.mocr | 3.0B | 89.29 |
-| 9 | MinerU2.5-Pro | 1.2B | 89.16 |
-| 10 | OvisOCR2 | 0.85B | 88.06 |
-| 11 | BizOnAI-OCR | 8.8B | 87.99 |
-| 12 | Unlimited-OCR | 3.3B | 80.27 |
-| 13 | Chandra OCR 2 | 5.3B | 79.51 |
+| 7 | Wasabi-30B | 30B | 89.71 |
+| 8 | PepperOCR-VL | 4.5B | 89.50 |
+| 9 | LightOnOCR-3 | 0.85B | 89.47 |
+| 10 | dots.mocr | 3.0B | 89.29 |
+| 11 | MinerU2.5-Pro | 1.2B | 89.16 |
+| 12 | OvisOCR2 | 0.85B | 88.06 |
+| 13 | BizOnAI-OCR | 8.8B | 87.99 |
+| 14 | Unlimited-OCR | 3.3B | 80.27 |
+| 15 | Chandra OCR 2 | 5.3B | 79.51 |
 
 </details>
 
@@ -840,7 +850,7 @@ Source of the public scores: [CORD receipts](https://arxiv.org/abs/2412.02210).
 Source of the public scores: [KDoc-OCRBench-V2](https://huggingface.co/datasets/ONTHEIT/KDoc-OCRBench-V2).
 
 <details>
-<summary>Same benchmark, only models we ran ourselves: AtOCR is 5 of 12</summary>
+<summary>Same benchmark, only models we ran ourselves: AtOCR is 5 of 14</summary>
 
 | # | Model | Size | Overall | Baseline | Headers/footers | Text | Tables |
 |---:|---|---:|---:|---:|---:|---:|---:|
@@ -852,10 +862,12 @@ Source of the public scores: [KDoc-OCRBench-V2](https://huggingface.co/datasets/
 | 6 | MinerU2.5-Pro | 1.2B | 75.99 | 90.69 | 96.46 | 73.16 | 43.63 |
 | 7 | olmOCR-2-7B | 8.3B | 74.35 | 95.29 | 94.95 | 68.36 | 38.82 |
 | 8 | LightOnOCR-3 | 0.85B | 72.40 | 94.58 | 92.17 | 60.70 | 42.16 |
-| 9 | Unlimited-OCR | 3.3B | 69.42 | 83.98 | 96.59 | 62.51 | 34.61 |
-| 10 | OvisOCR3 (headers and footers kept) | 0.85B | 58.83 | 92.93 | 5.81 | 85.61 | 50.96 |
-| 11 | OvisOCR2 | 0.85B | 32.69 | 15.31 | 39.27 | 43.50 | 32.67 |
-| 12 | Xiaomi-OCR-0 | 0.87B | 31.11 | 4.00 | 98.61 | 6.79 | 15.02 |
+| 9 | PepperOCR-VL | 4.5B | 72.17 | 90.69 | 92.80 | 76.45 | 28.75 |
+| 10 | Unlimited-OCR | 3.3B | 69.42 | 83.98 | 96.59 | 62.51 | 34.61 |
+| 11 | OvisOCR3 (headers and footers kept) | 0.85B | 58.83 | 92.93 | 5.81 | 85.61 | 50.96 |
+| 12 | Wasabi-30B | 30B | 58.46 | 92.34 | 11.11 | 83.12 | 47.29 |
+| 13 | OvisOCR2 | 0.85B | 32.69 | 15.31 | 39.27 | 43.50 | 32.67 |
+| 14 | Xiaomi-OCR-0 | 0.87B | 31.11 | 4.00 | 98.61 | 6.79 | 15.02 |
 
 </details>
 
@@ -882,7 +894,7 @@ Source of the public scores: [KDoc-OCRBench-V2](https://huggingface.co/datasets/
 Source of the public scores: [KoOCR-Bench v1.2](https://huggingface.co/datasets/schift-io/KoOCR-Bench).
 
 <details>
-<summary>Same benchmark, only models we ran ourselves: AtOCR is 11 of 14</summary>
+<summary>Same benchmark, only models we ran ourselves: AtOCR is 11 of 16</summary>
 
 | # | Model | Size | Total | Gazette tables | Statistics | KDI text | Tables | User documents | Boxes | Exam |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -898,8 +910,10 @@ Source of the public scores: [KoOCR-Bench v1.2](https://huggingface.co/datasets/
 | 10 | OvisOCR3 | 0.85B | 0.690 | 0.932 | 0.764 | 0.903 | 0.615 | 0.519 | 0.000 | 0.736 |
 | **11** | **AtOCR** | **0.85B** | **0.684** | **0.917** | **0.750** | **0.904** | **0.623** | **0.487** | **0.000** | **0.706** |
 | 12 | OvisOCR2 | 0.85B | 0.664 | 0.903 | 0.754 | 0.859 | 0.633 | 0.454 | 0.000 | 0.671 |
-| 13 | olmOCR-2-7B | 8.3B | 0.608 | 0.830 | 0.680 | 0.944 | 0.517 | 0.497 | 0.000 | 0.680 |
-| 14 | Xiaomi-OCR-0 | 0.87B | 0.536 | 0.744 | 0.680 | 0.666 | 0.543 | 0.309 | 0.000 | 0.537 |
+| 13 | Wasabi-30B | 30B | 0.639 | 0.906 | 0.736 | 0.902 | 0.619 | 0.497 | 0.000 | 0.701 |
+| 14 | PepperOCR-VL | 4.5B | 0.619 | 0.796 | 0.579 | 0.929 | 0.518 | 0.485 | 0.000 | 0.787 |
+| 15 | olmOCR-2-7B | 8.3B | 0.608 | 0.830 | 0.680 | 0.944 | 0.517 | 0.497 | 0.000 | 0.680 |
+| 16 | Xiaomi-OCR-0 | 0.87B | 0.536 | 0.744 | 0.680 | 0.666 | 0.543 | 0.309 | 0.000 | 0.537 |
 
 </details>
 
@@ -963,7 +977,7 @@ Source of the public scores: [KoOCR-Bench v2.0c](https://huggingface.co/datasets
 Source of the public scores: [NVIDIA OCR-Synthetic](https://huggingface.co/nvidia/nemotron-ocr-v2).
 
 <details>
-<summary>Same benchmark, only models we ran ourselves: AtOCR is 6 of 13</summary>
+<summary>Same benchmark, only models we ran ourselves: AtOCR is 7 of 15</summary>
 
 | # | Model | Size | Edit distance ↓ | Character F1 | Pages with stray Hanja ↓ |
 |---:|---|---:|---:|---:|---:|
@@ -972,14 +986,16 @@ Source of the public scores: [NVIDIA OCR-Synthetic](https://huggingface.co/nvidi
 | 3 | Claude Haiku 5.5 (API) | – | 0.330 | 89.9 | 3 |
 | 4 | BizOnAI-OCR | 8.8B | 0.338 | 89.4 | 7 |
 | 5 | dots.mocr | 3.0B | 0.352 | 87.5 | 260 |
-| **6** | **AtOCR** | **0.85B** | **0.362** | **86.9** | **22** |
-| 7 | Chandra OCR 2 | 5.3B | 0.369 | 87.3 | 3 |
-| 8 | OvisOCR3 | 0.85B | 0.375 | 85.0 | 12 |
-| 9 | MinerU2.5-Pro | 1.2B | 0.381 | 83.2 | 212 |
-| 10 | LightOnOCR-3 | 0.85B | 0.470 | 74.4 | 9 |
-| 11 | Unlimited-OCR | 3.3B | 0.475 | 70.3 | 170 |
-| 12 | OvisOCR2 | 0.85B | 0.524 | 68.4 | 581 |
-| 13 | Xiaomi-OCR-0 | 0.87B | 0.622 | 55.5 | 820 |
+| 6 | PepperOCR-VL | 4.5B | 0.358 | 88.2 | 19 |
+| **7** | **AtOCR** | **0.85B** | **0.362** | **86.9** | **22** |
+| 8 | Chandra OCR 2 | 5.3B | 0.369 | 87.3 | 3 |
+| 9 | OvisOCR3 | 0.85B | 0.375 | 85.0 | 12 |
+| 10 | MinerU2.5-Pro | 1.2B | 0.381 | 83.2 | 212 |
+| 11 | Wasabi-30B | 30B | 0.383 | 85.7 | 26 |
+| 12 | LightOnOCR-3 | 0.85B | 0.470 | 74.4 | 9 |
+| 13 | Unlimited-OCR | 3.3B | 0.475 | 70.3 | 170 |
+| 14 | OvisOCR2 | 0.85B | 0.524 | 68.4 | 581 |
+| 15 | Xiaomi-OCR-0 | 0.87B | 0.622 | 55.5 | 820 |
 
 </details>
 
@@ -1013,7 +1029,7 @@ Text and picture descriptions of Korean documents, half of the score each. For r
 Source of the public scores: [KO-OCRAG](https://github.com/Marker-Inc-Korea/KO-VLM-Benchmark).
 
 <details>
-<summary>Same benchmark, only models we ran ourselves: AtOCR is 8 of 11</summary>
+<summary>Same benchmark, only models we ran ourselves: AtOCR is 10 of 13</summary>
 
 | # | Model | Size | Overall | 1−WER | 1−CER | Caption SBERT | Caption ROUGE-1 |
 |---:|---|---:|---:|---:|---:|---:|---:|
@@ -1022,12 +1038,14 @@ Source of the public scores: [KO-OCRAG](https://github.com/Marker-Inc-Korea/KO-V
 | 3 | BizOnAI-OCR | 8.8B | 42.26 | 46.27 | 58.10 | 43.84 | 20.83 |
 | 4 | olmOCR-2-7B | 8.3B | 34.64 | 58.43 | 69.77 | 10.36 | 0.00 |
 | 5 | OvisOCR3 | 0.85B | 32.58 | 59.69 | 70.63 | 0.00 | 0.00 |
-| 6 | MinerU2.5-Pro | 1.2B | 30.60 | 54.10 | 68.28 | 0.00 | 0.00 |
-| 7 | Unlimited-OCR | 3.3B | 28.26 | 50.80 | 62.25 | 0.00 | 0.00 |
-| **8** | **AtOCR** | **0.85B** | **26.50** | **48.28** | **57.72** | **0.00** | **0.00** |
-| 9 | dots.mocr | 3.0B | 23.69 | 43.60 | 51.16 | 0.00 | 0.00 |
-| 10 | LightOnOCR-3 | 0.85B | 20.55 | 36.62 | 45.60 | 0.00 | 0.00 |
-| 11 | Xiaomi-OCR-0 | 0.87B | 16.40 | 17.75 | 47.85 | 0.00 | 0.00 |
+| 6 | Wasabi-30B | 30B | 31.96 | 57.99 | 69.87 | 0.00 | 0.00 |
+| 7 | MinerU2.5-Pro | 1.2B | 30.60 | 54.10 | 68.28 | 0.00 | 0.00 |
+| 8 | PepperOCR-VL | 4.5B | 29.82 | 48.99 | 55.15 | 15.13 | 0.00 |
+| 9 | Unlimited-OCR | 3.3B | 28.26 | 50.80 | 62.25 | 0.00 | 0.00 |
+| **10** | **AtOCR** | **0.85B** | **26.50** | **48.28** | **57.72** | **0.00** | **0.00** |
+| 11 | dots.mocr | 3.0B | 23.69 | 43.60 | 51.16 | 0.00 | 0.00 |
+| 12 | LightOnOCR-3 | 0.85B | 20.55 | 36.62 | 45.60 | 0.00 | 0.00 |
+| 13 | Xiaomi-OCR-0 | 0.87B | 16.40 | 17.75 | 47.85 | 0.00 | 0.00 |
 
 </details>
 
@@ -1146,26 +1164,28 @@ Source of the public scores: [OHR-Bench](https://github.com/opendatalab/OHR-Benc
 
 303 questions on Korean documents. Share with the answer in the top 2 results. Our own test, so there is no public ranking.
 
-**Our own runs: AtOCR is 3 of 15.**
+**Our own runs: AtOCR is 4 of 17.**
 
 | # | Model | Size | Answer found | Evidence match | Page found |
 |---:|---|---:|---:|---:|---:|
 |  | Perfect text (ceiling) | – | 91.80 | 96.20 | – |
 | 1 | Claude Sonnet 5.5 (API) | – | 90.10 | 95.71 | 97.36 |
 | 2 | Claude Haiku 5.5 (API) | – | 88.12 | 95.10 | 96.70 |
-| **3** | **AtOCR** | **0.85B** | **86.14** | **95.13** | **96.37** |
-| 4 | BizOnAI-OCR | 8.8B | 84.16 | 94.80 | 96.37 |
-| 5 | OvisOCR3 | 0.85B | 83.83 | 94.62 | 96.04 |
-| 6 | dots.mocr | 3.0B | 83.50 | 94.40 | 96.37 |
-| 7 | MinerU2.5-Pro | 1.2B | 82.51 | 94.64 | 96.04 |
-| 8 | olmOCR-2-7B | 8.3B | 82.18 | 94.07 | 96.04 |
-| 9 | Chandra OCR 2 | 5.3B | 81.52 | 94.11 | 96.70 |
-| 10 | PaddleOCR-VL-1.6 | 0.96B | 81.20 | 94.60 | – |
-| 11 | Unlimited-OCR | 3.3B | 78.22 | 93.44 | 94.72 |
-| 12 | LightOnOCR-3 | 0.85B | 74.26 | 91.22 | 94.39 |
-| 13 | Nemotron OCR v2 | 84M | 72.61 | 91.63 | 95.38 |
-| 14 | OvisOCR2 | 0.85B | 66.70 | 90.90 | – |
-| 15 | Xiaomi-OCR-0 | 0.87B | 29.37 | 69.48 | 78.22 |
+| 2 | Wasabi-30B | 30B | 88.12 | 95.13 | 95.71 |
+| **4** | **AtOCR** | **0.85B** | **86.14** | **95.13** | **96.37** |
+| 5 | BizOnAI-OCR | 8.8B | 84.16 | 94.80 | 96.37 |
+| 6 | OvisOCR3 | 0.85B | 83.83 | 94.62 | 96.04 |
+| 7 | dots.mocr | 3.0B | 83.50 | 94.40 | 96.37 |
+| 8 | MinerU2.5-Pro | 1.2B | 82.51 | 94.64 | 96.04 |
+| 9 | olmOCR-2-7B | 8.3B | 82.18 | 94.07 | 96.04 |
+| 10 | Chandra OCR 2 | 5.3B | 81.52 | 94.11 | 96.70 |
+| 11 | PaddleOCR-VL-1.6 | 0.96B | 81.20 | 94.60 | – |
+| 12 | PepperOCR-VL | 4.5B | 80.53 | 93.90 | 95.05 |
+| 13 | Unlimited-OCR | 3.3B | 78.22 | 93.44 | 94.72 |
+| 14 | LightOnOCR-3 | 0.85B | 74.26 | 91.22 | 94.39 |
+| 15 | Nemotron OCR v2 | 84M | 72.61 | 91.63 | 95.38 |
+| 16 | OvisOCR2 | 0.85B | 66.70 | 90.90 | – |
+| 17 | Xiaomi-OCR-0 | 0.87B | 29.37 | 69.48 | 78.22 |
 
 All rows are our own runs.
 
