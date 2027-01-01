@@ -101,8 +101,10 @@ Table score on the same pages of our in-house test (0 to 100, structure and text
 | OvisOCR3 (0.85B) | 94.6 | 94.1 | 56.4 |
 | PaddleOCR-VL-1.6 (0.96B) | 93.9 | 92.7 | 54.8 |
 | Chandra OCR 2 (5.3B) | 92.8 | 92.4 | 53.7 |
+| PepperOCR-VL (4.5B) | 90.7 | 88.8 | 49.3 |
 | Unlimited-OCR (3.3B) | 90.3 | 89.4 | 49.4 |
 | BizOnAI-OCR (8.8B) | 88.5 | 88.4 | 49.6 |
+| Wasabi-30B (30B) | 88.0 | 86.2 | 70.4 |
 | LightOnOCR-3 (0.85B) | 87.6 | 84.9 | 53.6 |
 | dots.mocr (3.0B) | 87.2 | 88.0 | 54.9 |
 | Qwen3-VL-8B | 80.6 | 79.9 | 55.2 |
@@ -268,9 +270,11 @@ The split into real and synthetic pages shows how large the home advantage is:
 | Model | Text, real (153) | Text, synthetic (332) | Tables, real (72) | Tables, synthetic (175) | Charts, real (36) | Charts, synthetic (201) | Photos, real (103) | Photos, synthetic (76) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | **AtOCR** | **78.4** | **96.9** | **84.0** | **98.2** | **46.9** | **96.4** | **37.7** | **61.6** |
+| Wasabi-30B | 67.7 | 86.7 | 87.5 | 90.0 | 68.3 | 92.0 | 52.7 | 83.8 |
 | Chandra OCR 2 | 81.7 | 93.3 | 85.1 | 93.5 | 64.7 | 91.0 | 35.0 | 54.1 |
 | Qwen3-VL-8B | 64.6 | 70.5 | 77.1 | 83.8 | 35.1 | 81.0 | 25.7 | 49.8 |
 | BizOnAI-OCR | 81.9 | 92.7 | 80.6 | 90.3 | 4.0 | 8.2 | 35.9 | 56.9 |
+| PepperOCR-VL | 77.1 | 85.4 | 84.6 | 92.9 | 16.0 | 45.9 | 13.1 | 37.5 |
 | OvisOCR3 | 82.6 | 93.4 | 85.9 | 97.0 | 0.0 | 0.0 | 34.4 | 53.7 |
 | dots.mocr | 78.0 | 83.9 | 82.3 | 89.6 | 1.3 | 53.9 | 2.8 | 2.9 |
 | LightOnOCR-3 | 67.5 | 81.7 | 85.6 | 90.2 | 0.0 | 0.0 | 0.0 | 0.0 |
@@ -280,7 +284,7 @@ The split into real and synthetic pages shows how large the home advantage is:
 | Unlimited-OCR | 80.2 | 81.5 | 80.6 | 91.6 | 0.0 | 0.0 | 0.0 | 0.0 |
 | Xiaomi-OCR-0 | 65.4 | 59.1 | 69.2 | 75.9 | 0.0 | 0.0 | 0.0 | 0.0 |
 
-On real pages Chandra OCR 2 is clearly better at charts. Six models are ahead of AtOCR on text, by up to 4 points, and four on tables, by up to 3. What AtOCR adds is coverage: it is the smallest model here that handles all of these types. The checkbox column has 6 real pages and the nested-table column only one, so they are not shown.
+On real pages Wasabi-30B and Chandra OCR 2 are clearly better at charts, and Wasabi-30B also at photo descriptions, by 15 points. Six models are ahead of AtOCR on text, by up to 4 points, and six on tables, by up to 4. PepperOCR-VL and Wasabi-30B were read with their own prompt and with ours, and both scored higher with ours. What AtOCR adds is coverage: it is the smallest model here that handles all of these types. The checkbox column has 6 real pages and the nested-table column only one, so they are not shown.
 
 In a public test, the chart questions of OHR-Bench, AtOCR reaches 55.0 and OvisOCR3 22.3 in its default mode.
 

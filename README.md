@@ -16,7 +16,7 @@ Small model, all-round player: 17 languages, any document image, one prompt, cle
 <tr>
 <td width="25%" valign="top"><b>1. Top open model in our RAG tests</b><br><br><b>1st</b> of 5 open models on the mean of two RAG tests, and 1st of 11 in both public OHR-Bench tables</td>
 <td width="25%" valign="top"><b>2. 17 languages, no setting</b><br><br>Korean <b>94.4</b>, Arabic 93.7, Italian 93.5. <b>4th of 45</b> on the multilingual MDPBench</td>
-<td width="25%" valign="top"><b>3. Reads what others drop</b><br><br>Tables inside tables <b>99</b>, next best model 56. Charts become data, checkboxes and stamps get tags</td>
+<td width="25%" valign="top"><b>3. Reads what others drop</b><br><br>Tables inside tables <b>99</b>, next best model 70. Charts become data, checkboxes and stamps get tags</td>
 <td width="25%" valign="top"><b>4. One prompt for any image</b><br><br>Page, chart, photo or all of them at once. <b>No step</b> to detect the content first</td>
 </tr>
 <tr>
@@ -40,28 +40,28 @@ Small does not mean single-purpose. AtOCR covers all of this with 0.85B paramete
 
 ### What each model reads
 
-| Content | **AtOCR** | Chandra OCR 2 | BizOnAI-OCR | OvisOCR3 | LightOnOCR-3 | dots.mocr | olmOCR-2-7B | MinerU2.5-Pro | Unlimited-OCR | Xiaomi-OCR-0 |
-|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| Text | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Tables | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Merged cells | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Tables inside tables | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Table titles | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Table notes | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | – |
-| Formulas | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Charts | ✓ | ✓ | – | – | – | ✓ | – | – | – | – |
-| Flow and organization charts | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | – |
-| Infographics | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
-| Maps | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | – |
-| Photo descriptions | ✓ | ✓ | ✓ | ✓ | – | – | – | – | – | – |
-| Checkboxes | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | – |
-| Stamps and signatures | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | – | – | – |
-| Logos | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | – | – | – |
-| QR codes and barcodes | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | – | – |
-| **Types read, of 16** | **16** | **16** | 15 | 15 | 14 | 13 | 11 | 10 | 7 | 7 |
-| Size | 0.85B | 5.3B | 8.8B | 0.85B | 0.85B | 3B | 8.3B | 1.2B | 3.3B | 0.87B |
+| Content | **AtOCR** | Chandra OCR 2 | Wasabi-30B | BizOnAI-OCR | OvisOCR3 | LightOnOCR-3 | dots.mocr | PepperOCR-VL | olmOCR-2-7B | MinerU2.5-Pro | Unlimited-OCR | Xiaomi-OCR-0 |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| Text | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Tables | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Merged cells | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Tables inside tables | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Table titles | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Table notes | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | – |
+| Formulas | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Charts | ✓ | ✓ | ✓ | – | – | – | ✓ | ✓ | – | – | – | – |
+| Flow and organization charts | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | – |
+| Infographics | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ |
+| Maps | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | – |
+| Photo descriptions | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | – | – | – | – | – |
+| Checkboxes | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | – |
+| Stamps and signatures | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | – | – | – | – |
+| Logos | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | – | – | – | – |
+| QR codes and barcodes | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | – | – | – |
+| **Types read, of 16** | **16** | **16** | **16** | 15 | 15 | 14 | 13 | 12 | 11 | 10 | 7 | 7 |
+| Size | 0.85B | 5.3B | 30B | 8.8B | 0.85B | 0.85B | 3B | 4.5B | 8.3B | 1.2B | 3.3B | 0.87B |
 
-<sub>✓: 40 points or more out of 100, the same rule for every model. Mostly our own test pages, many of them synthetic, in our output format, which favors AtOCR ([details](docs/TECHNICAL_REPORT.md#52-content-types)). Formulas: OmniDocBench v1.6. Each other model ran in its best setup, OvisOCR3 also in its figure mode. A ✓ says that a model reads the type, not that it reads it best: Chandra OCR 2 is ahead on maps and diagrams, and on charts from real documents. Stamps, logos and codes count when the output says that they are there. Few pages have maps (36), stamps or signatures (33) and codes (14).</sub>
+<sub>✓: 40 points or more out of 100, the same rule for every model. Mostly our own test pages, many of them synthetic, in our output format, which favors AtOCR ([details](docs/TECHNICAL_REPORT.md#52-content-types)). Formulas: OmniDocBench v1.6. Each other model ran in its best setup, OvisOCR3 also in its figure mode. A ✓ says that a model reads the type, not that it reads it best: Chandra OCR 2 and Wasabi-30B are ahead on maps and on charts from real documents, and Wasabi-30B also on photo descriptions. Wasabi-30B reads logos only just above the line (41). Stamps, logos and codes count when the output says that they are there. Few pages have maps (36), stamps or signatures (33) and codes (14).</sub>
 
 ## Languages
 
@@ -166,9 +166,9 @@ Exact tags for every type, with examples: [Output format](#output-format).
 
 <sub>Line breaks and indents added, end cut. The page is synthetic. [More examples](docs/TECHNICAL_REPORT.md#33-examples).</sub>
 
-![Scores by content type for AtOCR and eleven other models on the same 790 pages. AtOCR scores 91 on text, 94 on tables, 99 on nested tables, 95 on checkboxes, 89 on charts and 48 on photo captions.](docs/assets/content.png)
+![Scores by content type for AtOCR and thirteen other models on the same 790 pages. AtOCR scores 91 on text, 94 on tables, 99 on nested tables, 95 on checkboxes, 89 on charts and 48 on photo captions.](docs/assets/content.png)
 
-This is our own test in our own output format, so AtOCR has a home advantage. Each other model got the best of the setups we tried, with one prompt for the whole page. OvisOCR3's separate chart prompt was not used, and that is why its chart column is empty. On the 213 real pages alone the picture is closer: Chandra OCR 2 leads on charts (65 against our 47), and several models read text and tables slightly better. [Real and synthetic pages, side by side](docs/TECHNICAL_REPORT.md#52-content-types).
+This is our own test in our own output format, so AtOCR has a home advantage. Each other model got the best of the setups we tried, with one prompt for the whole page. OvisOCR3's separate chart prompt was not used, and that is why its chart column is empty. On the 213 real pages alone the picture is closer: Wasabi-30B and Chandra OCR 2 lead on charts (68 and 65 against our 47), Wasabi-30B also on photo descriptions (53 against 38), and several models read text and tables slightly better. PepperOCR-VL and Wasabi-30B do much better here with our prompt than with their own, so the chart shows our prompt for both. [Real and synthetic pages, side by side](docs/TECHNICAL_REPORT.md#52-content-types).
 
 ## Built for RAG
 
