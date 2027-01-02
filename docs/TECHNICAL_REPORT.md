@@ -6,7 +6,7 @@
 
 - AtOCR is a 0.85B vision-language model that turns a document image into Markdown. It is fine-tuned from OvisOCR3.
 - **The main difference from OvisOCR3: AtOCR reads more kinds of content, and needs only one prompt for all of them.** OvisOCR3 uses a different prompt for each task, so a pipeline has to know what is in the image before it can ask.
-- Over eleven OCR and RAG benchmarks it averages 79.3, second of ten open models. OvisOCR3, with its better mode chosen on two benchmarks, is first with 81.0. Chandra OCR 2, with 5.3B parameters, is third with 78.9.
+- Over eleven OCR and RAG benchmarks it averages 79.3, second of twelve open models. OvisOCR3, with its better mode chosen on two benchmarks, is first with 81.0. Chandra OCR 2, with 5.3B parameters, is third with 78.9.
 - **It is strongest in RAG:** first of five open models on the mean of two RAG tests, and first of 11 in both public OHR-Bench tables.
 - One adaptation run of under two hours on one GPU raised Korean tables by 9.9 points on held-out pages.
 - With our own serving engine, [AtOCRServe](https://github.com/atdev-company/AtOCRServe), the model runs 3.6 times as fast as on vLLM on the same A100.
@@ -241,7 +241,7 @@ What to know when reading it:
 
 ![Twelve open models on ten benchmarks](assets/benchmarks.png)
 
-**With MDPBench and without the header and footer item.** KDoc-OCRBench-V2 and olmOCR-Bench each have one item that rewards leaving out page headers and footers, which measures an output habit more than reading. This table leaves it out for every model and adds the public MDPBench scores. AtOCR is our own run there, Xiaomi-OCR-0 is from the OvisOCR3 model card, and a dash means that no public score was found.
+**With MDPBench and without the header and footer item.** KDoc-OCRBench-V2 and olmOCR-Bench each have one item that rewards leaving out page headers and footers, which measures an output habit more than reading. This table leaves it out for every model and adds the public MDPBench scores. AtOCR, LightOnOCR-3 and BizOnAI-OCR are our own runs there, on the same 2,720 public pages with the official scorer, because no public score was found for the last two. BizOnAI-OCR reads a page again when it repeats itself, here at most two times instead of its official six. About 11% of the pages of each of these two models ended at the output length limit and were scored as they are. Xiaomi-OCR-0 is from the OvisOCR3 model card, and a dash means that there is no score.
 
 | Model | **Mean of 11** | MDPBench | OmniDoc v1.6 | OmniDoc v1.5 | olmOCR | CC-OCR | CORD | KDoc | KoOCR v1.2 | NVIDIA KO, F1 | KO-OCRAG | KoOHR-lite |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -250,14 +250,14 @@ What to know when reading it:
 | Chandra OCR 2 | **78.9** | 79.7 | 92.4 | 92.2 | 84.6 | 74.7 | 79.5 | 75.1 | 76.5 | 87.3 | 44.4 | 81.5 |
 | Wasabi-30B | **78.7** | 89.1 | 91.6 | 91.8 | 83.2 | 76.2 | 89.7 | 74.2 | 63.9 | 85.7 | 32.0 | 88.1 |
 | dots.mocr | **78.1** | 80.5 | 93.2 | 93.4 | 83.5 | 75.9 | 89.3 | 72.7 | 75.9 | 87.5 | 23.7 | 83.5 |
+| BizOnAI-OCR | **77.8** | 76.0 | 87.1 | 87.6 | 81.4 | 73.9 | 88.0 | 72.4 | 73.9 | 89.4 | 42.3 | 84.2 |
 | MinerU2.5-Pro | **77.3** | 71.0 | 95.3 | 95.0 | 80.9 | 76.5 | 89.2 | 69.2 | 77.2 | 83.2 | 30.6 | 82.5 |
 | olmOCR-2-7B | **75.4** | 70.4 | 86.2 | 86.0 | 79.9 | 74.9 | 95.1 | 67.5 | 60.8 | 91.2 | 34.6 | 82.2 |
 | PepperOCR-VL | **75.1** | 82.3 | 89.4 | 90.0 | 79.3 | 69.6 | 89.5 | 65.3 | 61.9 | 88.2 | 29.8 | 80.5 |
+| LightOnOCR-3 | **74.0** | 79.1 | 89.8 | 89.5 | 82.6 | 73.8 | 89.5 | 65.8 | 74.5 | 74.4 | 20.6 | 74.3 |
 | Unlimited-OCR | **71.2** | 54.1 | 93.9 | 94.1 | 77.4 | 72.0 | 80.3 | 60.4 | 74.3 | 70.3 | 28.3 | 78.2 |
 | Xiaomi-OCR-0 | **61.2** | 73.0 | 91.2 | 90.2 | 80.4 | 79.8 | 94.7 | 8.6 | 53.6 | 55.5 | 16.4 | 29.4 |
 | Claude Haiku 5.5 (API) | – | – | 91.3 | 91.4 | 83.0 | 86.8 | 93.4 | 78.3 | 71.7 | 89.9 | 69.0 | 88.1 |
-| BizOnAI-OCR | – | – | 87.1 | 87.6 | 81.4 | 73.9 | 88.0 | 72.4 | 73.9 | 89.4 | 42.3 | 84.2 |
-| LightOnOCR-3 | – | – | 89.8 | 89.5 | 82.6 | 73.8 | 89.5 | 65.8 | 74.5 | 74.4 | 20.6 | 74.3 |
 
 ### 5.2 Content types
 
@@ -678,13 +678,15 @@ Source of the public scores: [OmniDocBench v1.5](https://github.com/opendatalab/
 Source of the public scores: [MDPBench](https://huggingface.co/spaces/Delores-Lin/MDPBench-leaderboard).
 
 <details>
-<summary>Same benchmark, only models we ran ourselves: AtOCR is 2 of 3</summary>
+<summary>Same benchmark, only models we ran ourselves: AtOCR is 2 of 5</summary>
 
 | # | Model | Size | Overall | Digital | Photo | Latin | Non-Latin | Korean |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|
 | 1 | OvisOCR3 | 0.85B | 88.9 | 92.8 | 87.6 | 89.3 | 88.4 | 95.5 |
 | **2** | **AtOCR** | **0.85B** | **88.4** | **91.8** | **87.3** | **88.6** | **88.1** | **94.4** |
-| 3 | OvisOCR2 | 0.85B | 70.4 | 83.4 | 66.1 | 80.3 | 59.1 | 76.4 |
+| 3 | LightOnOCR-3 | 0.85B | 79.1 | 84.6 | 77.3 | 83.3 | 74.3 | 79.0 |
+| 4 | BizOnAI-OCR | 8.8B | 76.0 | 86.1 | 72.9 | 80.0 | 71.5 | 83.9 |
+| 5 | OvisOCR2 | 0.85B | 70.4 | 83.4 | 66.1 | 80.3 | 59.1 | 76.4 |
 
 </details>
 
