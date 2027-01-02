@@ -28,6 +28,13 @@ OvisOCR3 ([model card](https://huggingface.co/ATH-MaaS/OvisOCR3), Apache-2.0) is
 | A formula image | `formula_recognition` | The one prompt |
 | Layout with boxes | `document_layout`, `document_structured` | Not supported |
 
+Our contribution is to remove that step and turn a model with many modes into one general reader that is easy to adapt:
+
+1. **One prompt instead of one per task.** Pages, charts, photos, formulas and mixed pages all go in with the same instruction and come out as one Markdown document. Nothing has to be classified first.
+2. **New content in the same pass.** Chart data, tables inside tables, and tags for checkboxes, signatures, logos and codes are written in place, where they stand on the page.
+3. **More even across content types.** We raised the weak types the most and used OvisOCR3 itself as the teacher for body text, to keep what it already did well.
+4. **A training kit for your domain.** [SFT, DPO, GRPO, distillation and weight averaging](https://github.com/atdev-company/AtOCR#the-training-kit) in one repository. With one prompt and one output format, training data is just pairs of image and Markdown, with no set per task.
+
 ### 2.1 Why one prompt matters
 
 With one prompt per task, a pipeline for unknown documents needs these steps: find out what the image is, choose the prompt, for mixed pages cut out charts and pictures and send them again, and finally merge Markdown and JSON. Each step costs time, and each can go wrong. A wrong guess in the first step gives the wrong output for the whole image.
@@ -51,6 +58,27 @@ Text, tables and checkboxes hold up on mixed pages. Charts, photos and infograph
 ### 2.2 What OvisOCR3 does that AtOCR does not
 
 Key information extraction into a JSON template, word and region boxes, question answering, translation, and joining a table across pages. If you need those, use OvisOCR3.
+
+### 2.3 Korean documents
+
+Korean forms, notices and reports are full of things that are hard for OCR: tables inside tables, heavily merged cells, and rows of checkboxes. We checked what fine-tuning changed for Korean alone.
+
+| Korean | OvisOCR3 | **AtOCR** | |
+|---|---:|---:|---|
+| Tables inside tables (44) | 59 | **98** | Clearly better |
+| Checkboxes (67) | 56 | **93** | Clearly better |
+| Charts to data (157) | 0, needs its chart prompt | **91** | Clearly better |
+| Questions answered from the text, KoOHR-lite | 83.8 | **86.1** | Better |
+| Printed text, NVIDIA OCR-Synthetic (public) | 85.0 | **86.9** | Better |
+| Text (341) | 90 | **92** | Level, within the error range |
+| Tables with merged cells (147) | 94 | 94 | Level |
+| KDoc-OCRBench-V2, without headers and footers (public) | **76.5** | 76.1 | Level |
+| MDPBench, Korean (public) | **95.5** | 94.4 | Slightly behind |
+| KoOCR-Bench v1.2 (public) | **77.5** | 68.4 | Behind OvisOCR3 in its better mode |
+
+So the gain for Korean is in structure: AtOCR keeps a table inside a cell as a table and says which box is ticked. Plain Korean text and merged cells were already strong in OvisOCR3, and AtOCR keeps them at about the same level.
+
+<sub>Numbers in brackets are pages of our own test, most of them synthetic (40 of the 44 nested-table pages), against the best of the OvisOCR3 setups we tried. On the 39 real Korean pages with merged cells OvisOCR3 is ahead, 87 against 81. On another 300 real Korean pages AtOCR is ahead on tables (77 against 71) and text (90 against 86), but some of those reference answers started from AtOCR drafts, which may favor it.</sub>
 
 ## 3. Content types and output format
 
