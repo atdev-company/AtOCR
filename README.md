@@ -125,6 +125,27 @@ Our contribution is to remove that step and turn a model with many modes into on
 
 **What it cost.** Plain page parsing got a little weaker, as the last rows show, and field extraction, word boxes, translation and joining tables across pages are gone. If you need those, or only parse clean pages, OvisOCR3 is the better choice.
 
+### Korean documents
+
+Korean forms, notices and reports are full of things that are hard for OCR: tables inside tables, heavily merged cells, and rows of checkboxes. We checked what fine-tuning changed for Korean alone.
+
+| Korean | OvisOCR3 | **AtOCR** | |
+|---|---:|---:|---|
+| Tables inside tables (44) | 59 | **98** | Clearly better |
+| Checkboxes (67) | 56 | **93** | Clearly better |
+| Charts to data (157) | 0, needs its chart prompt | **91** | Clearly better |
+| Questions answered from the text, KoOHR-lite | 83.8 | **86.1** | Better |
+| Printed text, NVIDIA OCR-Synthetic (public) | 85.0 | **86.9** | Better |
+| Text (341) | 90 | **92** | Level, within the error range |
+| Tables with merged cells (147) | 94 | 94 | Level |
+| KDoc-OCRBench-V2, without headers and footers (public) | **76.5** | 76.1 | Level |
+| MDPBench, Korean (public) | **95.5** | 94.4 | Slightly behind |
+| KoOCR-Bench v1.2 (public) | **77.5** | 68.4 | Behind OvisOCR3 in its better mode |
+
+So the gain for Korean is in structure: AtOCR keeps a table inside a cell as a table and says which box is ticked. Plain Korean text and merged cells were already strong in OvisOCR3, and AtOCR keeps them at about the same level.
+
+<sub>Numbers in brackets are pages of our own test, most of them synthetic (40 of the 44 nested-table pages), against the best of the OvisOCR3 setups we tried. On the 39 real Korean pages with merged cells OvisOCR3 is ahead, 87 against 81. On another 300 real Korean pages AtOCR is ahead on tables (77 against 71) and text (90 against 86), but some of those reference answers started from AtOCR drafts, which may favor it.</sub>
+
 ## One prompt for everything
 
 Send a full page, a single chart, a photo, or a page that mixes all of them. The prompt stays the same and the answer is always one Markdown document. The model works out by itself what is in the image.
