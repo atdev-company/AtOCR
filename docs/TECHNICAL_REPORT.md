@@ -28,7 +28,7 @@ OvisOCR3 ([model card](https://huggingface.co/ATH-MaaS/OvisOCR3), Apache-2.0) is
 | A formula image | `formula_recognition` | The one prompt |
 | Layout with boxes | `document_layout`, `document_structured` | Not supported |
 
-Our contribution is to remove that step and turn a model with many modes into one general reader that is easy to adapt:
+Our contribution is to remove the choice of a prompt, and the sorting of images that comes before it, and to turn a model with many modes into one general reader that is easy to adapt:
 
 1. **One prompt instead of one per task.** Pages, charts, photos, formulas and mixed pages all go in with the same instruction and come out as one Markdown document. Nothing has to be classified first.
 2. **New content in the same pass.** Chart data, tables inside tables, and tags for checkboxes, signatures, logos and codes are written in place, where they stand on the page.
