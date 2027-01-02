@@ -3,7 +3,7 @@
 <p align="center"><b>OCR for real products, built for RAG. Open model and training kit.</b><br>
 Small model, all-round player: 17 languages, any document image, one prompt, clean Markdown.</p>
 
-<p align="center"><a href="docs/TECHNICAL_REPORT.md">Technical report</a> · <a href="#built-for-rag">RAG</a> · <a href="#benchmarks">Benchmarks</a> · <a href="#languages">17 languages</a> · <a href="#quick-start">Quick start</a> · <a href="#output-format">Output format</a> · <a href="docs/FINE_TUNING.md">Fine-tuning manual</a> · <a href="https://github.com/atdev-company/AtOCRServe">Serving engine</a> · <a href="https://huggingface.co/atdev-company/AtOCR">Weights on Hugging Face</a></p>
+<p align="center"><a href="docs/TECHNICAL_REPORT.md">Technical report</a> · <a href="#what-we-added-to-ovisocr3">What we added</a> · <a href="#built-for-rag">RAG</a> · <a href="#benchmarks">Benchmarks</a> · <a href="#languages">17 languages</a> · <a href="#quick-start">Quick start</a> · <a href="#output-format">Output format</a> · <a href="docs/FINE_TUNING.md">Fine-tuning manual</a> · <a href="https://github.com/atdev-company/AtOCRServe">Serving engine</a> · <a href="https://huggingface.co/atdev-company/AtOCR">Weights on Hugging Face</a></p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.png">
@@ -96,11 +96,40 @@ OCR that works in a real product, and in RAG above all, has to be fast, cheap an
 
 So we built a model that is small enough to run cheaply, reads whatever a document contains, does well across many benchmarks, and is a good starting point for your own domain.
 
+## What we added to OvisOCR3
+
+AtOCR is fine-tuned from [OvisOCR3](https://huggingface.co/ATH-MaaS/OvisOCR3), a strong open model of the same size, and much of its basic reading skill comes from there. OvisOCR3 picks each ability through its own prompt. If you do not know what is in an image, something has to sort it first, and a wrong guess gives the wrong kind of output, however well the model reads.
+
+Our contribution is to remove that step and turn a model with many modes into one general reader that is easy to adapt:
+
+1. **One prompt instead of one per task.** Pages, charts, photos, formulas and mixed pages all go in with the same instruction and come out as one Markdown document. Nothing has to be classified first.
+2. **New content in the same pass.** Chart data, tables inside tables, and tags for checkboxes, signatures, logos and codes are written in place, where they stand on the page.
+3. **More even across content types.** We raised the weak types the most and used OvisOCR3 itself as the teacher for body text, to keep what it already did well.
+4. **A training kit for your domain.** [SFT, DPO, GRPO, distillation and weight averaging](#the-training-kit) in one repository. With one prompt and one output format, training data is just pairs of image and Markdown, with no set per task.
+
+| | OvisOCR3 | **AtOCR** |
+|---|---:|---:|
+| Tables inside tables | 56 | **99** |
+| Checkboxes | 61 | **95** |
+| Charts to data | 0, needs its chart prompt | **89** |
+| Photo descriptions | 43 | **48** |
+| Text | 90 | **91** |
+| Tables | 94 | 94 |
+| Chart questions in OHR-Bench (public) | 22.3 | **55.0** |
+| Mean of five RAG tests | 66.5 | **67.3** |
+| MDPBench, 17 languages (public) | **88.8** | 88.4 |
+| OmniDocBench v1.6 (public) | **96.7** | 93.9 |
+| Mean of 11 benchmarks | **81.0** | 79.3 |
+
+<sub>The first six rows are our own test with one prompt for the whole page, three quarters synthetic and in our output format, which favors AtOCR. On its real pages alone OvisOCR3 is ahead on text (83 against 78) and tables (86 against 84). In the mean of 11, OvisOCR3 got its better mode on two benchmarks.</sub>
+
+**What it cost.** Plain page parsing got a little weaker, as the last rows show, and field extraction, word boxes, translation and joining tables across pages are gone. If you need those, or only parse clean pages, OvisOCR3 is the better choice.
+
 ## One prompt for everything
 
 Send a full page, a single chart, a photo, or a page that mixes all of them. The prompt stays the same and the answer is always one Markdown document. The model works out by itself what is in the image.
 
-Our base model, OvisOCR3, is strong, but it is driven by [task-specific prompts](https://huggingface.co/ATH-MaaS/OvisOCR3). To get everything out of a mixed page, you first have to know what is on it.
+OvisOCR3 is driven by [task-specific prompts](https://huggingface.co/ATH-MaaS/OvisOCR3). To get everything out of a mixed page, you first have to know what is on it.
 
 ```mermaid
 flowchart LR
@@ -127,8 +156,6 @@ flowchart LR
 | Output | Markdown or JSON, depending on the prompt | **Always Markdown** |
 | Chart inside a page | Image link, or a caption in caption mode | **Data table and description, in place** |
 | Checkboxes, stamps, QR codes, signatures | No tags of their own, except stamps in structured mode | **Own tags** |
-
-OvisOCR3 also does things AtOCR does not: field extraction, word boxes, translation, and joining tables across pages.
 
 ## What it reads
 
@@ -1163,4 +1190,4 @@ It needs Linux, an A100 80 GB, Python 3.12 and the CUDA toolkit. The endpoint sp
 
 [Apache License 2.0](LICENSE), for the code and the weights. Commercial use is allowed.
 
-AtOCR is fine-tuned from [OvisOCR3](https://huggingface.co/ATH-MaaS/OvisOCR3) (Apache-2.0), which builds on Qwen3.5-0.8B. Thanks to the authors of every benchmark above.
+AtOCR is fine-tuned from [OvisOCR3](https://huggingface.co/ATH-MaaS/OvisOCR3) (Apache-2.0), which builds on Qwen3.5-0.8B. [What we added](#what-we-added-to-ovisocr3). Thanks to the authors of every benchmark above.
